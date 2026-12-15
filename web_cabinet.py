@@ -4,7 +4,7 @@
 t.me/<bot>?start=login_<токен> и нажимает «Это я» -> сайт получает сессию (httpOnly-cookie).
 Вся бизнес-логика (триал, промокоды, оплата, устройства) — те же функции core/rollypay, что и в боте.
 """
-import hashlib, logging, re, secrets, time, uuid
+import asyncio, hashlib, logging, re, secrets, time, uuid
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 import core as c
@@ -174,11 +174,11 @@ async def me(request: Request):
     if not u: return _err("unauthorized", 401)
     tg_id = u["tg_id"]
     if u["status"] == "new":                               # как в боте: подтянуть уже существующий доступ из панели
-        try: u = await c.sync_user_from_h1(tg_id)
-        except Exception: logging.exception("web sync_user_from_h1 %s", tg_id)
+        try: u = await asyncio.wait_for(c.sync_user_from_h1(tg_id), 6)
+        except Exception: logging.warning("web sync_user_from_h1 %s: панель не ответила", tg_id)
     used = None
     if u["status"] == "active" and u["key_id"]:
-        try: used = await c.usage(u["key_id"])
+        try: used = await asyncio.wait_for(c.usage(u["key_id"]), 5)     # панель медлит — показываем кабинет без трафика
         except Exception: used = None
     disc = u["discount_pct"] or 0
     pays = c.db.execute("SELECT order_id,plan_key,amount,method,status,created_at,paid_at FROM payments "

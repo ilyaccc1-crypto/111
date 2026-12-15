@@ -143,9 +143,12 @@
     var opt = body === undefined ? { credentials: 'same-origin' } :
       { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'hutz' }, body: JSON.stringify(body || {}) };
     if (path === '/logout' || path === '/login/start') opt = { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'hutz' } };
+    var ctrl = window.AbortController ? new AbortController() : null, to = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : 0;
+    if (ctrl) opt.signal = ctrl.signal;
     return fetch('/api/cab' + path, opt).then(function (r) {
+      clearTimeout(to);
       return r.json().catch(function () { return { ok: false, error: 'Ошибка сервера' }; }).then(function (j) { j.status_code = r.status; return j; });
-    }, function () { return { ok: false, error: 'Нет соединения с сервером', status_code: 0 }; });
+    }, function () { clearTimeout(to); return { ok: false, error: 'Нет соединения с сервером', status_code: 0 }; });
   }
   function fmtBytes(b) { return (b / 1073741824).toFixed(b >= 10737418240 ? 0 : 2).replace('.', ',') + ' ГБ'; }
   function fmtDur(sec) {
@@ -411,15 +414,20 @@
 
   function cardHelp(d) {
     var links = [['🆘 Поддержка', d.info.support], d.info.channel ? ['📢 Канал', d.info.channel] : null].filter(Boolean);
-    return el('section', { class: 'card' }, el('h2', { text: 'Нужна помощь?' }), el('div', { class: 'row' },
-      links.map(function (l) { return el('a', { class: 'btn sm', href: l[1], target: '_blank', rel: 'noopener noreferrer', text: l[0] }); })));
+    return el('section', { class: 'card' }, el('h2', { text: 'Нужна помощь?' }), el('div', { class: 'row' }).appendChild ? (function () {
+      var row = el('div', { class: 'row' });
+      links.forEach(function (l) { row.appendChild(el('a', { class: 'btn sm', href: l[1], target: '_blank', rel: 'noopener noreferrer', text: l[0] })); });
+      return row;
+    })() : null);
   }
 
   function render() {
     var d = S.data; if (!d) return;
     app.textContent = ''; logoutBtn.hidden = false;
-    [cardStatus(d), cardTrial(d), cardConnect(d), cardDevices(d), cardPlans(d), cardPromo(d), cardPayments(d), cardHelp(d)]
-      .forEach(function (c) { if (c) app.appendChild(c); });
+    [cardStatus, cardTrial, cardConnect, cardDevices, cardPlans, cardPromo, cardPayments, cardHelp]
+      .forEach(function (fn) {
+        try { var c = fn(d); if (c) app.appendChild(c); } catch (e) { if (window.console) console.error(fn.name, e); }
+      });
     var f = document.getElementById('foot'); f.textContent = '';
     f.appendChild(el('a', { href: d.info.terms, target: '_blank', rel: 'noopener noreferrer', text: 'Оферта' }));
     f.appendChild(el('a', { href: d.info.privacy, target: '_blank', rel: 'noopener noreferrer', text: 'Конфиденциальность' }));
