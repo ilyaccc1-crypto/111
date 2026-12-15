@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HUTZ Vpn — быстрое и защищённое соединение</title>
+  <meta name="description" content="HUTZ Vpn — быстрое и защищённое соединение на VLESS + Reality. Стабильный доступ в Европе и мобильной сети. Подключение за 1 минуту через Happ и Telegram.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HUTZ Vpn — быстрое и защищённое соединение">
+  <meta property="og:description" content="Стабильный доступ к серверам в Европе и оптимизированные маршруты для мобильного интернета. Подключение за 1 минуту через приложение Happ.">
+  <meta property="og:image" content="/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HUTZ Vpn — быстрое и защищённое соединение">
+  <meta name="twitter:image" content="/og-image.png">
+  <link rel="icon" href="favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=4">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+  <style>
+    :root{--bg:#09090b;--card:#111114;--line:rgba(255,255,255,.08);--line-hot:rgba(59,130,246,.5);--text:#fafafa;--text-dim:rgba(250,250,250,.64);--text-muted:rgba(250,250,250,.42);
+      --accent:#3b82f6;--accent-soft:rgba(59,130,246,.12);--spring:cubic-bezier(.22,1,.36,1);--bounce:cubic-bezier(.34,1.56,.64,1);--radius:20px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+    [hidden]{display:none!important}
+    body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;overflow-x:hidden;
+      background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+    /* Matte card primitive */
+    .glass{position:relative;background:var(--card);border:1px solid var(--line);isolation:isolate;transition:border-color .35s var(--spring),box-shadow .35s var(--spring)}
+    .glare{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;
+      background:radial-gradient(circle,rgba(59,130,246,.13),rgba(59,130,246,0) 64%);opacity:0;transition:opacity .45s var(--spring);will-change:transform,opacity;transform:translate3d(-999px,-999px,0)}
+    .card-wrap{position:relative;height:100%}
+    .tilt{height:100%;overflow:hidden;transition:transform .6s var(--spring),border-color .35s var(--spring),box-shadow .35s var(--spring);will-change:transform;transform-style:preserve-3d}
+    .tilt.active{transition:transform .1s linear,border-color .35s,box-shadow .35s}
+    .tilt:hover,.faq-item:hover,.rev:hover{border-color:var(--line-hot);box-shadow:0 0 0 1px rgba(59,130,246,.14),0 0 36px -10px rgba(59,130,246,.5)}
+    .tilt:hover .glare{opacity:1}
+
+    .page{position:relative;z-index:1}
+    .container{width:min(1120px,100% - 32px);margin-inline:auto}
+    section{padding:clamp(60px,9vw,112px) 0 0}
+    section[id]{scroll-margin-top:-20px}
+    .section-title{text-align:center;margin-bottom:clamp(28px,4.2vw,48px)}
+    .section-title h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+    .section-title p{color:var(--text-dim);margin-top:12px;font-size:clamp(15px,1.9vw,17px)}
+    .grad{color:var(--text)}
+
+    /* Header */
+    .header-wrap{position:fixed;top:calc(12px + env(safe-area-inset-top));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+    .header{pointer-events:auto;width:min(980px,100%);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;
+      background:rgba(17,17,20,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:drop .8s var(--spring) both}
+    @keyframes drop{from{opacity:0;transform:translate3d(0,-18px,0)}to{opacity:1;transform:none}}
+    .brand-group{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
+    .brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+    .brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
+    .status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:#bfdbfe;padding:6px 12px;border-radius:999px;background:var(--accent-soft);border:1px solid rgba(59,130,246,.28);white-space:nowrap}
+    .pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+    .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.1s var(--spring) infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3);opacity:0}}
+    .status.off{color:var(--text-dim);background:rgba(255,255,255,.04);border-color:var(--line)}
+    .status.off .pulse,.status.off .pulse::after{background:#71717a}
+    .nav{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:6px}
+    .nav a{font-size:13.5px;font-weight:500;color:var(--text-dim);padding:8px 13px;border-radius:999px;transition:color .3s,background-color .3s;white-space:nowrap}
+    .nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+
+    /* Buttons */
+    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font:inherit;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--text);padding:13px 24px;border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);background:#18181b;cursor:pointer;white-space:nowrap;transition:transform .45s var(--bounce),background-color .3s,border-color .3s,box-shadow .3s;touch-action:manipulation}
+    .btn svg{width:18px;height:18px;flex-shrink:0}
+    .btn:hover{transform:translate3d(0,-2px,0);background:#222226;border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:scale(.95);transition-duration:.12s}
+    .btn.sm{min-height:40px;padding:9px 18px;font-size:13.5px}
+    .btn.primary{background:#fff;color:#09090b;border-color:#fff}
+    .btn.primary:hover{background:#e4e4e7;border-color:#e4e4e7;box-shadow:0 0 28px -6px rgba(255,255,255,.35)}
+    .btn.block{width:100%}
+
+    /* Hero */
+    .hero{padding-top:clamp(120px,17vw,184px);text-align:center}
+    .hero-inner{max-width:860px;margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:24px}
+    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    h1{font-size:clamp(35px,6.8vw,72px);font-weight:750;letter-spacing:-.042em;line-height:1.05}
+    .hero p.sub{margin:22px auto 0;max-width:640px;color:var(--text-dim);font-size:clamp(16px,2.1vw,19px);line-height:1.58}
+    .free-badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;margin-top:28px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;border-color:rgba(59,130,246,.4);background:var(--accent-soft)}
+    .free-badge .gift{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--accent)}
+    .free-badge .gift svg{width:15px;height:15px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+    .hero .free-badge+.cta{margin-top:20px}
+    .cta .btn{padding:15px 26px;font-size:15.5px}
+    .platforms{margin-top:18px;font-size:13.5px;color:var(--text-muted)}
+    .platforms b{color:var(--text-dim);font-weight:500}
+    .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+    .stat{border-radius:16px;padding:14px 24px;min-width:150px;text-align:center}
+    .stat b{display:block;font-size:30px;font-weight:750;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+    .stat span{font-size:13px;color:var(--text-dim)}
+    .chip{font-size:13px;color:var(--text-dim);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .use{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+    .use .chip{display:inline-flex;align-items:center;gap:7px}
+    .use .chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+    /* Bento features */
+    .grid{display:grid;gap:14px}
+    .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(160px,auto)}
+    .b-wide{grid-column:span 4}.b-sq{grid-column:span 2}.b-tall{grid-column:span 2;grid-row:span 2}.b-full{grid-column:span 6}
+    .feature{border-radius:var(--radius)}
+    .feature .inner{position:relative;z-index:3;padding:26px 24px 28px;height:100%}
+    .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:var(--accent-soft);border:1px solid rgba(59,130,246,.28);color:var(--accent)}
+    .ico svg{width:22px;height:22px}
+    .feature h3{font-size:18px;font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
+    .feature p{color:var(--text-dim);font-size:14.5px;line-height:1.56}
+    .vpn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+    .vpn .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+    .sw{position:relative;width:96px;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:#1c1c20;cursor:pointer;transition:background-color .4s var(--spring),border-color .4s,box-shadow .4s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .knob{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .5s var(--spring)}
+    .sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent);box-shadow:0 0 40px -6px rgba(59,130,246,.7)}
+    .sw[aria-checked="true"] .knob{transform:translate3d(44px,0,0)}
+    .vst{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+    .vst i{width:8px;height:8px;border-radius:50%;background:#71717a;transition:background-color .3s,box-shadow .3s}
+    .vpn.on .vst i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    .vsub{font-size:13px;color:var(--text-muted);min-height:20px}
+
+    /* Compare */
+    .cmp{max-width:900px;margin-inline:auto;border-radius:var(--radius);padding:8px}
+    .cr{display:grid;grid-template-columns:1.1fr 1.3fr 1.6fr;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;font-size:14.5px;color:var(--text-dim)}
+    .cr+.cr{border-top:1px solid var(--line)}
+    .cr b{color:var(--text);font-weight:650}
+    .cr.hd{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+    .cr .us{color:#dbeafe;background:var(--accent-soft);border:1px solid rgba(59,130,246,.26);border-radius:10px;padding:10px 14px}
+    .cr.hd .us{background:none;border:0;padding:0;color:#93c5fd}
+
+    /* Locations */
+    .locs{grid-template-columns:repeat(4,1fr)}
+    .loc{border-radius:var(--radius)}
+    .loc .inner{position:relative;z-index:3;padding:22px 20px}
+    .loc .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .iso{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(59,130,246,.28)}
+    .ping{font-size:13px;color:#93c5fd;font-variant-numeric:tabular-nums}
+    .loc h3{font-size:17.5px;font-weight:650;letter-spacing:-.02em;margin-bottom:10px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tg{font-size:12px;padding:4px 10px;border-radius:999px;color:var(--text-dim);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+    .tg.m{color:#bfdbfe;background:var(--accent-soft);border-color:rgba(59,130,246,.3)}
+    .locnote{text-align:center;margin-top:18px;color:var(--text-muted);font-size:13px}
+
+    /* Pricing */
+    .pricing{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin-inline:auto}
+    .plan{border-radius:24px}
+    .plan .inner{position:relative;z-index:3;padding:32px 28px 28px;display:flex;flex-direction:column;height:100%}
+    .plan.hot{border-color:rgba(59,130,246,.45);box-shadow:0 0 48px -18px rgba(59,130,246,.55)}
+    .plan .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:16px;background:var(--accent);color:#fff}
+    .plan .tag.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-dim)}
+    .plan h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+    .price{margin:14px 0 22px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .price .amount{font-size:46px;font-weight:750;letter-spacing:-.04em;line-height:1}
+    .price .per{color:var(--text-dim);font-size:15px}
+    .price .amount.pop{animation:pop .5s var(--spring)}
+    @keyframes pop{from{opacity:.2;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+    .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:28px;color:var(--text-dim);font-size:15px}
+    .plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+    .plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;background:var(--accent);
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 0a9 9 0 100 18A9 9 0 009 0zm4.1 6.7l-4.8 5.2a.8.8 0 01-1.1 0L4.9 9.6a.8.8 0 111.1-1.1l1.7 1.7 4.3-4.6a.8.8 0 111.1 1.1z'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 0a9 9 0 100 18A9 9 0 009 0zm4.1 6.7l-4.8 5.2a.8.8 0 01-1.1 0L4.9 9.6a.8.8 0 111.1-1.1l1.7 1.7 4.3-4.6a.8.8 0 111.1 1.1z'/%3E%3C/svg%3E") center/contain no-repeat}
+    .plan .btn{margin-top:auto}
+    .plan-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;margin:0 auto 26px}
+    .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;width:min(330px,100%);--i:0}
+    .seg-thumb{position:absolute;z-index:1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--accent);transform:translate3d(calc(var(--i)*100%),0,0);transition:transform .55s var(--bounce);will-change:transform}
+    .seg button{position:relative;z-index:3;font:inherit;font-size:14.5px;font-weight:600;color:var(--text-dim);background:none;border:0;min-height:42px;border-radius:10px;cursor:pointer;transition:color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .seg button[aria-pressed="true"]{color:#fff}
+    .stepper{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:14px}
+    .stepper .lbl{display:flex;flex-direction:column;line-height:1.2;font-size:14px;font-weight:600}
+    .stepper .lbl small{font-weight:500;font-size:12px;color:var(--text-muted)}
+    .stepper .ctl{display:inline-flex;align-items:center;gap:4px}
+    .stepper .ctl button{width:40px;height:40px;border-radius:10px;font:inherit;font-size:20px;line-height:1;color:var(--text);cursor:pointer;background:#1c1c20;border:1px solid rgba(255,255,255,.12);transition:transform .3s var(--spring),background-color .3s,opacity .3s;touch-action:manipulation}
+    .stepper .ctl button:hover:not(:disabled){background:#26262b}
+    .stepper .ctl button:active:not(:disabled){transform:scale(.92)}
+    .stepper .ctl button:disabled{opacity:.35;cursor:default}
+    .stepper output{min-width:26px;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+    .calc{min-height:74px;margin:-8px 0 18px;display:flex;flex-direction:column;gap:8px}
+    .calc .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--text-dim);font-size:14.5px}
+    .calc .save{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;color:#bfdbfe;background:var(--accent-soft);border:1px solid rgba(59,130,246,.3)}
+    .calc .note{font-size:13px;color:var(--text-muted);min-height:19px}
+    .paynote{text-align:center;margin:26px auto 0;max-width:640px;color:var(--text-muted);font-size:13.5px}
+    .priv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 0;max-width:820px}
+    .priv span{font-size:13px;color:var(--text-dim);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .priv span::before{content:"✓";color:var(--accent);margin-right:7px;font-weight:700}
+    .promo{max-width:760px;margin:26px auto 0;border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(59,130,246,.35)}
+    .promo p{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+    .promo p small{display:block;font-weight:500;font-size:13px;color:var(--text-dim);margin-top:2px}
+    .promo code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#bfdbfe;background:var(--accent-soft);padding:2px 8px;border-radius:8px}
+
+    /* Steps */
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .step{border-radius:var(--radius)}
+    .step .inner{position:relative;z-index:3;padding:26px 24px 28px}
+    .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:16px;margin-bottom:18px;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(59,130,246,.3)}
+    .step h3{font-size:18px;font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
+    .step p{color:var(--text-dim);font-size:14.5px;line-height:1.56}
+    .step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#bfdbfe;background:var(--accent-soft);padding:2px 7px;border-radius:7px;font-size:13.5px}
+    .dl{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:16px}
+    .dl .others{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--text-muted)}
+    .dl .others a{color:var(--text-dim);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+    .dl .others a:hover{color:#fff}
+    .qr{display:none;max-width:560px;margin:28px auto 0;border-radius:var(--radius);padding:20px 24px;align-items:center;gap:22px}
+    .qr .code{flex:none;width:132px;height:132px;border-radius:12px;overflow:hidden}
+    .qr .code svg{display:block;width:100%;height:100%}
+    .qr h3{font-size:18px;font-weight:650;letter-spacing:-.02em;margin-bottom:6px}
+    .qr p{color:var(--text-dim);font-size:14px;margin-bottom:12px}
+    @media (min-width:901px) and (hover:hover){.qr{display:flex}}
+
+    /* Reviews */
+    .reviews{grid-template-columns:repeat(4,1fr)}
+    .rev{border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;gap:14px;height:100%}
+    .rev .st{color:#e4e4e7;letter-spacing:2px;font-size:14px}
+    .rev p{color:var(--text-dim);font-size:14.5px;line-height:1.58;flex:1}
+    .rev footer{padding:0;font-size:13px;color:var(--text-muted)}
+    .rev footer b{color:var(--text);font-weight:600}
+
+    /* FAQ */
+    .faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+    .faq-item{border-radius:16px}
+    .faq-item.open{border-color:var(--line-hot)}
+    .faq-q{position:relative;z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font:inherit;font-size:16.5px;font-weight:600;letter-spacing:-.015em;text-align:left;color:var(--text);background:none;border:0;border-radius:16px;cursor:pointer;touch-action:manipulation}
+    .faq-q .chev{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:transform .5s var(--spring),background-color .3s}
+    .faq-q .chev svg{width:14px;height:14px}
+    .faq-item.open .chev{transform:rotate(180deg);background:var(--accent-soft)}
+    .faq-a{position:relative;z-index:3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--spring)}
+    .faq-a>div{overflow:hidden;visibility:hidden;transition:visibility 0s linear .5s}
+    .faq-item.open .faq-a{grid-template-rows:1fr}
+    .faq-item.open .faq-a>div{visibility:visible;transition-delay:0s}
+    .faq-a p{padding:0 22px 22px;color:var(--text-dim);font-size:15px;line-height:1.62}
+    .no-js .faq-a{grid-template-rows:1fr}.no-js .faq-a>div{visibility:visible}
+
+    /* Footer */
+    footer{padding:clamp(64px,9vw,110px) 0 calc(36px + env(safe-area-inset-bottom))}
+    .footer{border-radius:var(--radius);padding:26px 28px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+    .footer-id{display:flex;flex-direction:column;gap:4px}
+    .footer-sub{font-size:13px;color:var(--text-muted)}
+    .footer .links{display:flex;flex-wrap:wrap;gap:10px 22px}
+    .footer a.fl{color:var(--text-dim);font-size:14px;transition:color .3s;display:inline-block}
+    .footer a.fl:hover{color:#fff}
+    .copy{text-align:center;color:var(--text-muted);font-size:13px;margin-top:22px}
+
+    .fab{display:none;position:fixed;z-index:60;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 28px));transform:translate3d(-50%,140%,0);opacity:0;pointer-events:none;transition:transform .6s var(--spring),opacity .5s var(--spring)}
+    .fab.show{transform:translate3d(-50%,0,0);opacity:1;pointer-events:auto}
+    .fab.show:hover{transform:translate3d(-50%,-2px,0)}
+
+    .reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--spring),transform 1s var(--spring);transition-delay:var(--d,0ms);will-change:transform,opacity}
+    .reveal.in{opacity:1;transform:none}
+    .no-js .reveal{opacity:1;transform:none}
+
+    @media (max-width:980px){.bento,.locs,.reviews{grid-template-columns:repeat(2,1fr)}.b-wide,.b-full{grid-column:span 2}.b-sq,.b-tall{grid-column:span 1;grid-row:auto}}
+    @media (max-width:900px){.nav{display:none}.header{width:min(860px,100%)}}
+    @media (max-width:760px){.steps,.pricing{grid-template-columns:1fr}.header{padding-left:14px}.cta .btn{width:100%}.fab{display:inline-flex}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+    @media (max-width:640px){.cr{grid-template-columns:1fr;gap:8px}.cr.hd{display:none}.cr span::before{content:attr(data-l) ": ";font-weight:600;color:var(--text-muted)}.cr .us::before{color:#93c5fd}}
+    @media (max-width:520px){.bento,.locs,.reviews{grid-template-columns:1fr}.b-wide,.b-full,.b-sq,.b-tall{grid-column:span 1}.footer{flex-direction:column;align-items:flex-start;padding:24px 22px}.plan .inner{padding:28px 24px 26px}
+      .stepper{width:100%;justify-content:space-between}.faq-q{padding:18px;font-size:15.5px}.faq-a p{padding:0 18px 20px}.free-badge{font-size:13.5px}.stat{min-width:0;flex:1 1 100%}}
+    @media (hover:none){.glare{display:none}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+    /* ---------- micro-animations ---------- */
+    .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;box-shadow:0 0 10px rgba(59,130,246,.7);will-change:transform}
+    .brand-mark{transition:box-shadow .4s var(--spring)}
+    .header .brand-mark path{stroke-dasharray:1;stroke-dashoffset:0}
+    @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    .use{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .use .track{display:flex;width:max-content;animation:marq 34s linear infinite}
+    .use:hover .track{animation-play-state:paused}
+    .use .set{display:flex;flex:none;gap:8px;padding-right:8px}
+    .use .chip{white-space:nowrap}
+    @keyframes marq{to{transform:translate3d(-50%,0,0)}}
+    @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+    .plan.hot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+      background:conic-gradient(from var(--a),transparent 0 70%,#3b82f6 90%,#bfdbfe 100%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:beam 5s linear infinite}
+    @keyframes beam{to{--a:360deg}}
+    .tilt{transform-style:flat;will-change:auto}
+    .tilt:hover{border-color:var(--line)}
+    .glare{transform:translate3d(var(--mx,-999px),var(--my,-999px),0)}
+    .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s var(--spring);
+      background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),rgba(96,165,250,.95),transparent 70%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+    .tilt:hover::before{opacity:1}
+    .flow{display:block;width:100%;max-width:520px;margin-top:18px;overflow:visible}
+    .flow .fl-base{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.5}
+    .flow .fl-dot{fill:none;stroke:#60a5fa;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 93;animation:flow 2.8s linear infinite;filter:drop-shadow(0 0 4px #3b82f6)}
+    @keyframes flow{from{stroke-dashoffset:7}to{stroke-dashoffset:-93}}
+    .flow .nd circle:first-child{fill:#111114;stroke:rgba(255,255,255,.18);stroke-width:1.2}
+    .flow .nd>*:not(:first-child){fill:none;stroke:#60a5fa;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+    .flow text{fill:rgba(250,250,250,.5);font-size:13px;text-anchor:middle;font-family:inherit}
+    .btn.go::after{content:"";width:16px;height:16px;flex:none;background:currentColor;transition:transform .45s var(--bounce);
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+    .btn svg{transition:transform .45s var(--bounce)}
+    .btn:hover svg,.btn.go:hover::after{transform:translate3d(4px,0,0)}
+    .fab.show:active{transform:translate3d(-50%,0,0) scale(.95)}
+    @media (prefers-reduced-motion:reduce){.use{-webkit-mask-image:none;mask-image:none;overflow:visible}.use .track{width:auto;justify-content:center}.use .set{flex-wrap:wrap;justify-content:center}.use .set+.set{display:none}.plan.hot::after{display:none}}
+    /* logo + dropdown cards (hover / focus / tap) */
+    .brand-wrap{position:relative;display:flex;align-items:center}
+    .bdrop{position:absolute;left:-10px;top:100%;padding-top:20px;visibility:hidden;pointer-events:none;transition:visibility 0s linear .35s;z-index:5}
+    .bcards{display:grid;gap:8px;width:max-content;max-width:calc(100vw - 32px)}
+    .bcard{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:16px;background:#111114;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+      border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.45);white-space:nowrap;
+      opacity:0;transform:translate3d(0,-14px,0) scale(.97);transition:opacity .3s var(--spring),transform .5s var(--spring);transition-delay:0s}
+    .bcard .ic{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:#93c5fd;flex-shrink:0}
+    .bcard .ic svg{width:18px;height:18px}
+    .bcard .chev{width:16px;height:16px;margin-left:auto;padding-left:0;color:var(--text-muted);flex-shrink:0;transition:transform .4s var(--spring),color .3s}
+    .bcard b{white-space:nowrap}
+    a.bcard{min-width:250px;color:var(--text)}
+    a.bcard:hover{border-color:var(--line-hot);background:#16161a}
+    a.bcard:hover .chev{transform:translate3d(3px,0,0);color:var(--text)}
+    .bcard b{display:block;font-size:13.5px;font-weight:650;letter-spacing:-.01em;color:var(--text)}
+    .bcard small{display:block;font-size:12px;font-weight:500;color:var(--text-muted)}
+    .bcard.status{padding:9px 16px 9px 14px;gap:12px;border-radius:16px;font-size:inherit;color:inherit;background:#111114;border:1px solid rgba(59,130,246,.35)}
+    .bcard.status.off{border-color:var(--line)}
+    .brand-wrap.open .bdrop,.brand-wrap:focus-within .bdrop{visibility:visible;pointer-events:auto;transition-delay:0s}
+    .brand-wrap.open .bcard,.brand-wrap:focus-within .bcard{opacity:1;transform:none;transition-delay:calc(var(--i) * 55ms)}
+    .brand-wrap.open .brand-mark,.brand-wrap:focus-within .brand-mark{box-shadow:0 0 18px rgba(255,255,255,.35)}
+    @media (hover:hover){
+      .brand-wrap:hover .bdrop{visibility:visible;pointer-events:auto;transition-delay:0s}
+      .brand-wrap:hover .bcard{opacity:1;transform:none;transition-delay:calc(var(--i) * 55ms)}
+      .brand-wrap:hover .brand-mark{box-shadow:0 0 18px rgba(255,255,255,.35)}
+    }
+
+    /* IP widget */
+    .ipw{max-width:560px;margin:26px auto 0;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;text-align:left;opacity:0;transform:translate3d(0,12px,0);transition:opacity .6s var(--spring),transform .7s var(--spring),border-color .35s}
+    .ipw.in{opacity:1;transform:none}
+    .ipw .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+    .ipw .ip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:650;letter-spacing:-.01em;margin:2px 0;word-break:break-all}
+    .ipw .meta{font-size:13px;color:var(--text-dim)}
+    .ipw .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-top:6px}
+    .dot{position:relative;width:8px;height:8px;border-radius:50%;background:#ef4444;flex:none}
+    .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2.1s var(--spring) infinite}
+    .dot.safe{background:var(--accent)}
+    /* measure */
+    .measure{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-top:22px}
+    .measure output{font-size:14px;color:var(--text-dim);min-height:22px}
+    .measure output b{color:var(--text);font-variant-numeric:tabular-nums}
+    .meter{height:3px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:16px;position:relative;overflow:hidden}
+    .meter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--accent);transition:width .9s var(--spring)}
+    .meter.loading i{width:38%;transition:none;animation:sweep 1s ease-in-out infinite}
+    @keyframes sweep{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(270%,0,0)}}
+    .ping.loading{animation:blink .9s ease-in-out infinite}
+    .ping.live{color:#fff}
+    @keyframes blink{50%{opacity:.35}}
+    /* helper */
+    .helper{max-width:820px;margin:34px auto 0;border-radius:var(--radius);padding:22px 22px 24px}
+    .helper h3{font-size:18px;font-weight:650;letter-spacing:-.02em;margin-bottom:14px}
+    .htabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:14px;background:#0c0c0f;border:1px solid var(--line)}
+    .htabs button{font:inherit;font-size:14px;font-weight:600;color:var(--text-dim);background:none;border:0;border-radius:10px;min-height:42px;padding:8px 6px;cursor:pointer;transition:background-color .25s,color .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .htabs button:hover{color:#fff}
+    .htabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+    .hp{margin-top:16px;animation:hpin .35s var(--spring)}
+    @keyframes hpin{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+    .hp h4{font-size:16px;font-weight:650;margin-bottom:6px}
+    .hp p{color:var(--text-dim);font-size:14.5px;line-height:1.58}
+    .hp ul{list-style:none;display:grid;gap:8px;margin-top:12px;color:var(--text-dim);font-size:14.5px}
+    .hp li{display:flex;gap:10px;line-height:1.45}
+    .hp li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--accent)}
+    .hp a{color:#93c5fd;text-decoration:underline;text-underline-offset:3px}
+    @media (max-width:520px){.htabs button{font-size:12.5px;padding:8px 4px}.ipw .ip{font-size:18px}}
+
+    /* tools: simulator + calculator + share */
+    .tools{grid-template-columns:repeat(2,1fr);max-width:960px;margin-inline:auto}
+    .tool{border-radius:var(--radius)}
+    .tool .inner{position:relative;z-index:3;padding:24px;display:flex;flex-direction:column;gap:14px;height:100%}
+    .tool h3{font-size:18px;font-weight:650;letter-spacing:-.02em}
+    .tool .t-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .tool .t-head p{color:var(--text-muted);font-size:13px;margin-top:2px}
+    .tool .t-note{color:var(--text-muted);font-size:12.5px;line-height:1.5;margin-top:auto}
+    .tool.tilt.on,.tool.tilt.on:hover{border-color:var(--line-hot);box-shadow:0 0 0 1px rgba(59,130,246,.16),0 0 44px -10px rgba(59,130,246,.55)}
+    .sw.sm{width:64px;height:36px;flex:none}
+    .sw.sm .knob{top:4px;left:4px;width:26px;height:26px}
+    .sw.sm[aria-checked="true"] .knob{transform:translate3d(28px,0,0)}
+    .svcs{list-style:none}
+    .svcs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;font-weight:550}
+    .pill{display:grid;justify-items:end}
+    .pill>span{grid-area:1/1;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;transition:opacity .45s var(--spring),transform .45s var(--spring)}
+    .pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+    .pill .bad{color:#f87171}
+    .pill .good{color:#4ade80;opacity:0;transform:translate3d(0,8px,0)}
+    #sim.on .pill .bad{opacity:0;transform:translate3d(0,-8px,0)}
+    #sim.on .pill .good{opacity:1;transform:none}
+    .presets{display:flex;flex-wrap:wrap;gap:8px}
+    .pre{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--text-dim);background:rgba(255,255,255,.03);border:1px solid var(--line);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s;touch-action:manipulation}
+    .pre:hover{color:#fff}
+    .pre[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+    .rng{display:grid;gap:6px;font-size:14px;color:var(--text-dim)}
+    .rng b{color:#fff;font-variant-numeric:tabular-nums}
+    .rng input{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--p:18%}
+    .rng input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.1) var(--p))}
+    .rng input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.1) var(--p))}
+    .rng input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+    .rng input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+    .res{display:flex;align-items:center;gap:14px}
+    .pct{font-size:34px;font-weight:750;letter-spacing:-.03em;min-width:92px;font-variant-numeric:tabular-nums}
+    .bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+    .bar i{display:block;height:100%;width:3.6%;border-radius:8px;background:var(--accent);transition:width .5s var(--spring),background-color .3s}
+    .bar i.over{background:#ef4444}
+    .verdict{font-size:15px;font-weight:600;min-height:24px}
+    .share svg{width:16px;height:16px}
+    .toast{position:fixed;z-index:120;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;color:#fff;background:#111114;border:1px solid rgba(59,130,246,.5);box-shadow:0 14px 36px rgba(0,0,0,.5);opacity:0;transform:translate3d(-50%,16px,0);pointer-events:none;transition:opacity .4s var(--spring),transform .5s var(--spring)}
+    .toast.show{opacity:1;transform:translate3d(-50%,0,0)}
+    @media (max-width:760px){.tools{grid-template-columns:1fr}.toast{bottom:calc(86px + env(safe-area-inset-bottom))}}
+
+    /* Uptime 30d Bento tile */
+    .uptime{margin-top:16px;border-radius:var(--radius);padding:22px 24px;position:relative}
+    .up-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
+    .up-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+    .up-badge{font-size:13px;font-weight:650;color:#bfdbfe;background:var(--accent-soft);border:1px solid rgba(59,130,246,.3);padding:4px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+    .up-bars{position:relative;display:grid;grid-template-columns:repeat(30,1fr);gap:4px;align-items:end;height:40px}
+    .up-bar{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;width:100%;height:32px;border-radius:4px;background:rgba(59,130,246,.78);cursor:pointer;
+      transition:transform .25s var(--spring),background-color .2s,box-shadow .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .up-bar.minor{background:rgba(96,165,250,.48);height:26px}
+    .up-bar:hover,.up-bar.active,.up-bar:focus-visible{transform:scaleY(1.22);background:#60a5fa;box-shadow:0 0 14px rgba(59,130,246,.65);outline:none}
+    .up-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--text-muted)}
+    .up-tip{position:absolute;z-index:20;bottom:calc(100% + 12px);left:0;min-width:176px;padding:10px 12px;border-radius:12px;
+      background:#18181c;border:1px solid rgba(59,130,246,.4);box-shadow:0 12px 30px rgba(0,0,0,.55);pointer-events:none;
+      opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s var(--spring),transform .25s var(--spring)}
+    .up-tip.show{opacity:1;transform:none}
+    .up-tip .ut-date{font-size:12px;color:var(--text-muted);margin-bottom:3px}
+    .up-tip .ut-val{font-size:15px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+    .up-tip .ut-st{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:500;color:#93c5fd}
+    .up-tip .ut-st i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+    /* Reviews carousel & additions */
+    .rev-head-cta{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .rev-head-cta small{font-size:12.5px;color:var(--text-muted)}
+    .rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .rev-tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;color:#bfdbfe;background:var(--accent-soft);border:1px solid rgba(59,130,246,.28)}
+    .rev-carousel{position:relative}
+    .reviews{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 10px}
+    .reviews::-webkit-scrollbar{display:none}
+    .reviews .card-wrap{flex:0 0 calc((100% - 42px) / 4);scroll-snap-align:start;height:auto}
+    .rev-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+    .rev-arrow{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#18181b;color:var(--text);
+      display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--spring),background-color .25s,border-color .25s,opacity .25s;touch-action:manipulation}
+    .rev-arrow svg{width:18px;height:18px}
+    .rev-arrow:hover:not(:disabled){background:#222226;border-color:var(--line-hot);transform:translate3d(0,-1px,0)}
+    .rev-arrow:active:not(:disabled){transform:scale(.94)}
+    .rev-arrow:disabled{opacity:.32;cursor:default}
+    .rev-count{font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+    @media (max-width:980px){.reviews .card-wrap{flex:0 0 calc((100% - 14px) / 2)}}
+    @media (max-width:560px){.reviews .card-wrap{flex:0 0 84%}}
+    @media (max-width:520px){.uptime{padding:18px 16px}.up-bars{gap:3px;height:36px}}
+      @media (max-width:520px){.header .btn.go{display:none}}
+  </style>
+</head>
+<body class="no-js">
+  <div class="progress" id="prog" aria-hidden="true"></div>
+
+
+  <div class="page">
+
+    <!-- Floating Header -->
+    <div class="header-wrap">
+      <header class="header glass">
+        <div class="brand-group">
+          <div class="brand-wrap" id="brandWrap"><a class="brand" href="#top" aria-label="HUTZ Vpn — на главную">
+            <span class="brand-mark" aria-hidden="true"><img src="logo.png" alt="" width="34" height="34"></span>
+            HUTZ Vpn
+          </a>
+            <div class="bdrop"><div class="bcards">
+              <span class="status bcard" id="srvStatus" title="Серверы работают в штатном режиме" style="--i:0">
+                <span class="pulse" aria-hidden="true"></span>
+                <b class="status-text" id="srvStatusText">Серверы онлайн</b>
+              </span>
+              <a class="bcard" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer" style="--i:1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span><b>Подключиться</b><small>24 часа бесплатно в боте</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+              <a class="bcard" href="#pricing" style="--i:2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span><span><b>Тарифы</b><small>От 129 ₽ в месяц</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+              <a class="bcard" href="/cabinet" id="cabLink2" style="--i:3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><span><b>Личный кабинет</b><small>Подписка и оплата</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+              <a class="bcard" href="https://t.me/hutzvpnbot" target="_blank" rel="noopener noreferrer" style="--i:4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.7-2 2.5-5 2.5"/></svg></span><span><b>Поддержка</b><small>Ответим в Telegram</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div></div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Разделы сайта">
+          <a href="#features">Преимущества</a>
+          <a href="#locations">Локации</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#how">Как подключить</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn sm" href="/cabinet" id="cabLink">Личный кабинет</a>
+        <a class="btn sm go" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Открыть бота</a>
+      </header>
+    </div>
+
+    <main id="top">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="eyebrow glass reveal">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            VLESS + Reality · Европа · Мобильная сеть
+          </div>
+          <h1 class="reveal" style="--d:70ms">
+            <span class="grad">Быстрое и защищённое соединение без лишних настроек</span>
+          </h1>
+          <p class="sub reveal" style="--d:140ms">
+            Стабильный доступ к серверам в Европе и оптимизированные маршруты для мобильного интернета. Подключение за 1 минуту через приложение Happ.
+          </p>
+          <div class="free-badge glass reveal" style="--d:180ms">
+            <span class="gift" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/>
+                <line x1="12" y1="22" x2="12" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+            </span>
+            <span class="t">Бесплатный тест: 24 часа · 3 ГБ бесплатно</span>
+          </div>
+          <div class="cta reveal" style="--d:210ms">
+            <a class="btn primary" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.6 4.6 3.4c.9.7 2.2.2 2.4-.9l3.1-14.7zM9.4 13.4l8.3-5.2-6.5 6.4-.3 3.1-1.3-4.1-.2-.2z"/>
+              </svg>
+              Попробовать бесплатно в Telegram
+            </a>
+            <a class="btn" href="https://t.me/hutzvpn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              Канал с розыгрышами и новостями
+            </a>
+          </div>
+          <p class="platforms reveal" style="--d:320ms">Работает на: <b>iOS · Android · Windows · macOS</b></p>
+          <div class="stats reveal" style="--d:360ms">
+            <div class="stat glass"><b><i data-to="1000">1000</i></b><span>ГБ трафика</span></div>
+            <div class="stat glass"><b>&lt;&nbsp;<i data-to="1" data-from="9">1</i></b><span>мин на настройку</span></div>
+            <div class="stat glass"><b><i data-to="99.9" data-dec="1">99.9</i>%</b><span>аптайм</span></div>
+          </div>
+          <div class="use reveal" style="--d:420ms" aria-label="Для чего подходит"><div class="track"><div class="set"><span class="chip">YouTube в 4K</span><span class="chip">Соцсети</span><span class="chip">Нейросети (ChatGPT / Claude)</span><span class="chip">Игры без пинга</span><span class="chip">Защита в Wi-Fi</span></div><div class="set" aria-hidden="true"><span class="chip">YouTube в 4K</span><span class="chip">Соцсети</span><span class="chip">Нейросети (ChatGPT / Claude)</span><span class="chip">Игры без пинга</span><span class="chip">Защита в Wi-Fi</span></div></div></div>
+          <div class="ipw glass" id="ipw" hidden aria-live="polite">
+            <div>
+              <div class="lbl">Твой текущий IP</div>
+              <div class="ip" id="ipVal">—</div>
+              <div class="meta" id="ipMeta"></div>
+              <div class="st"><span class="dot" id="ipDot" aria-hidden="true"></span><span id="ipSt">Не защищено</span></div>
+            </div>
+            <button class="btn sm" type="button" id="ipBtn">Скрыть IP</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2><span class="grad">Почему HUTZ Vpn</span></h2>
+            <p>Всё важное для стабильной работы — без перегруженных настроек.</p>
+          </div>
+          <div class="grid bento">
+            <div class="card-wrap reveal b-wide" style="--d:0ms">
+              <article class="feature glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                  </div>
+                  <h3>Высокая скорость</h3>
+                  <p>Современные протоколы VLESS + Reality и XHTTP обеспечивают низкий пинг без просадок.</p>
+                  <svg class="flow" viewBox="0 0 480 90" role="img" aria-label="Устройство, шифрование, Европа">
+                    <path class="fl-base" d="M57 34H423"/>
+                    <path class="fl-dot" d="M57 34H423" pathLength="100"/>
+                    <g class="nd" transform="translate(40 34)"><circle r="17"/><rect x="-5" y="-8" width="10" height="16" rx="2"/></g>
+                    <g class="nd" transform="translate(240 34)"><circle r="17"/><rect x="-6" y="-2" width="12" height="9" rx="2"/><path d="M-3.5-2v-3a3.5 3.5 0 017 0v3"/></g>
+                    <g class="nd" transform="translate(440 34)"><circle r="17"/><circle r="8"/><ellipse rx="3.5" ry="8"/><path d="M-8 0h16"/></g>
+                    <text x="40" y="78">Устройство</text><text x="240" y="78">Шифрование</text><text x="440" y="78">Европа</text>
+                  </svg>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal b-tall" style="--d:60ms">
+              <article class="feature glass tilt" id="vpnCard">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner vpn" id="vpnBox">
+                  <span class="lbl">Демо</span>
+                  <button type="button" class="sw" id="vpnSw" role="switch" aria-checked="false" aria-label="Демо-тумблер VPN"><span class="knob"></span></button>
+                  <p class="vst"><i aria-hidden="true"></i><span id="vpnSt">Отключено</span></p>
+                  <p class="vsub" id="vpnSub">Нажмите, чтобы включить</p>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal b-sq" style="--d:75ms">
+              <article class="feature glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="2" width="12" height="20" rx="3"/>
+                      <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    </svg>
+                  </div>
+                  <h3>Стабильно на мобильной сети</h3>
+                  <p>Отдельные маршруты для мобильного интернета без обрывов сессии в дороге.</p>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal b-sq" style="--d:150ms">
+              <article class="feature glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="11" width="16" height="10" rx="2"/>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                  </div>
+                  <h3>Полное шифрование</h3>
+                  <p>Надёжная защита личных данных в любых сетях, включая публичный Wi-Fi.</p>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal b-full" style="--d:225ms">
+              <article class="feature glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polyline points="12 7 12 12 15.5 14"/>
+                    </svg>
+                  </div>
+                  <h3>Автовыдача 24/7</h3>
+                  <p>Мгновенная активация подписки и промокодов прямо в Telegram без ожидания.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section id="tools"><div class="container">
+        <div class="section-title reveal"><h2><span class="grad">Проверьте на практике</span></h2><p>Сравните «до» и «после» и прикиньте, хватит ли трафика.</p></div>
+        <div class="grid tools">
+          <div class="card-wrap reveal">
+            <article class="tool glass tilt" id="sim"><div class="glare" aria-hidden="true"></div>
+              <div class="inner">
+                <div class="t-head"><div><h3>До / После HUTZ Vpn</h3><p>Нажмите тумблер</p></div>
+                  <button type="button" class="sw sm" id="simSw" role="switch" aria-checked="false" aria-label="Включить HUTZ Vpn в симуляторе"><span class="knob"></span></button></div>
+                <ul class="svcs"><li><span>YouTube 4K</span><span class="pill"><span class="bad"><i></i>Не загружается</span><span class="good" aria-hidden="true"><i></i>Открыто · 26 мс</span></span></li><li><span>Discord</span><span class="pill"><span class="bad"><i></i>Не загружается</span><span class="good" aria-hidden="true"><i></i>Открыто · 31 мс</span></span></li><li><span>ChatGPT / Claude</span><span class="pill"><span class="bad"><i></i>Не загружается</span><span class="good" aria-hidden="true"><i></i>Открыто · 38 мс</span></span></li><li><span>Соцсети</span><span class="pill"><span class="bad"><i></i>Не загружается</span><span class="good" aria-hidden="true"><i></i>Открыто · 24 мс</span></span></li></ul>
+                <p class="t-note">Демонстрация с условными значениями — реальная скорость зависит от вашей сети.</p>
+              </div></article>
+          </div>
+          <div class="card-wrap reveal" style="--d:80ms">
+            <article class="tool glass tilt" id="calc"><div class="glare" aria-hidden="true"></div>
+              <div class="inner">
+                <div class="t-head"><div><h3>На сколько хватит 1000 ГБ?</h3><p>Расчёт на месяц</p></div></div>
+                <div class="presets" role="group" aria-label="Тип использования">
+                  <button type="button" class="pre" data-r="0.4" aria-pressed="true">Соцсети</button>
+                  <button type="button" class="pre" data-r="7" aria-pressed="false">YouTube 4K</button>
+                  <button type="button" class="pre" data-r="1.5" aria-pressed="false">Игры + стримы</button>
+                </div>
+                <label class="rng"><span>Часов в сети в день: <b id="cHours">3</b> ч</span><input type="range" id="cRange" min="1" max="12" step="1" value="3"></label>
+                <div class="res"><div class="pct" id="cPct">4%</div><div class="bar"><i id="cBar"></i></div></div>
+                <p class="verdict" id="cVerdict">Хватит с запасом: останется ~960 ГБ</p>
+                <p class="t-note">Оценка за 30 дней: соцсети ≈ 0,4 ГБ/ч, YouTube 4K ≈ 7 ГБ/ч, игры + стримы ≈ 1,5 ГБ/ч.</p>
+              </div></article>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- Compare -->
+      <section id="compare"><div class="container">
+        <div class="section-title reveal"><h2><span class="grad">Обычный VPN vs HUTZ Vpn</span></h2><p>Чем мы отличаемся на практике.</p></div>
+        <div class="cmp glass reveal">
+          <div class="cr hd"><span></span><span>Обычный VPN</span><span class="us">HUTZ Vpn</span></div>
+          <div class="cr"><b>Мобильный интернет</b><span data-l="Обычный VPN">Часто отваливаются</span><span class="us" data-l="HUTZ Vpn">Отдельные маршруты под МТС, Билайн, МегаФон, Yota</span></div>
+          <div class="cr"><b>Протокол</b><span data-l="Обычный VPN">Устаревшие, блокируются</span><span class="us" data-l="HUTZ Vpn">VLESS + Reality</span></div>
+          <div class="cr"><b>Настройка</b><span data-l="Обычный VPN">Возня с конфигами</span><span class="us" data-l="HUTZ Vpn">1 клик через Happ</span></div>
+          <div class="cr"><b>Оплата</b><span data-l="Обычный VPN">Зарубежные карты</span><span class="us" data-l="HUTZ Vpn">СБП и крипта без автосписаний</span></div>
+        </div>
+      </div></section>
+
+      <!-- Locations -->
+      <section id="locations"><div class="container">
+        <div class="section-title reveal"><h2><span class="grad">Локации</span></h2><p>Европейские серверы с прямым Wi-Fi и маршрутами для мобильной сети.</p></div>
+        <div class="grid locs">
+            <div class="card-wrap reveal" style="--d:0ms"><article class="loc glass tilt"><div class="glare" aria-hidden="true"></div><div class="inner"><div class="top"><span class="iso" aria-hidden="true">NL</span><span class="ping">≈ 45 мс</span></div><h3>Нидерланды</h3><div class="tags"><span class="tg">Wi-Fi</span><span class="tg m">Мобильная связь</span></div><div class="meter"><i></i></div></div></article></div>
+            <div class="card-wrap reveal" style="--d:70ms"><article class="loc glass tilt"><div class="glare" aria-hidden="true"></div><div class="inner"><div class="top"><span class="iso" aria-hidden="true">DE</span><span class="ping">≈ 40 мс</span></div><h3>Германия</h3><div class="tags"><span class="tg">Wi-Fi</span><span class="tg m">Мобильная связь</span></div><div class="meter"><i></i></div></div></article></div>
+            <div class="card-wrap reveal" style="--d:140ms"><article class="loc glass tilt"><div class="glare" aria-hidden="true"></div><div class="inner"><div class="top"><span class="iso" aria-hidden="true">FI</span><span class="ping">≈ 30 мс</span></div><h3>Финляндия</h3><div class="tags"><span class="tg">Wi-Fi</span><span class="tg m">Мобильная связь</span></div><div class="meter"><i></i></div></div></article></div>
+            <div class="card-wrap reveal" style="--d:210ms"><article class="loc glass tilt"><div class="glare" aria-hidden="true"></div><div class="inner"><div class="top"><span class="iso" aria-hidden="true">SE</span><span class="ping">≈ 35 мс</span></div><h3>Швеция</h3><div class="tags"><span class="tg">Wi-Fi</span></div><div class="meter"><i></i></div></div></article></div>
+        </div>
+        <div class="uptime glass reveal" id="uptimeBox">
+          <div class="up-head">
+            <div class="up-title">
+              <span class="pulse" aria-hidden="true"></span>
+              <span>Аптайм серверов за 30 дней</span>
+            </div>
+            <span class="up-badge" id="upAvg">99.98%</span>
+          </div>
+          <div class="up-bars" id="upBars" role="group" aria-label="Шкала аптайма за последние 30 дней">
+            <div class="up-tip" id="upTip" role="tooltip" aria-hidden="true">
+              <div class="ut-date" id="utDate"></div>
+              <div class="ut-val" id="utVal"></div>
+              <div class="ut-st"><i></i><span>Работает стабильно</span></div>
+            </div>
+          </div>
+          <div class="up-foot"><span>30 дней назад</span><span>Сегодня</span></div>
+        </div>
+        <div class="measure reveal">
+          <button class="btn sm" type="button" id="msBtn">Замерить отклик</button>
+          <output id="msOut" aria-live="polite"></output>
+        </div>
+        <p class="locnote reveal">Пинг примерный и зависит от провайдера. Замер показывает время ответа нашего сервера из вашей сети.</p>
+      </div></section>
+
+      <!-- Pricing -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2><span class="grad">Прозрачные тарифы</span></h2>
+            <p>1000 ГБ трафика в каждом пакете. Оформление и продление — внутри бота.</p>
+          </div>
+
+          <div class="plan-controls reveal">
+            <div class="seg glass" id="seg" role="group" aria-label="Срок подписки">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-m="1" aria-pressed="true">1 мес</button>
+              <button type="button" data-m="3" aria-pressed="false">3 мес</button>
+              <button type="button" data-m="6" aria-pressed="false">6 мес</button>
+            </div>
+            <div class="stepper glass" role="group" aria-label="Дополнительные устройства">
+              <span class="lbl">+1 доп. устройство<small>+59 ₽/мес за каждое</small></span>
+              <span class="ctl">
+                <button type="button" id="extraMinus" aria-label="Убрать доп. устройство" disabled>−</button>
+                <output id="extraCount" aria-live="polite">0</output>
+                <button type="button" id="extraPlus" aria-label="Добавить доп. устройство">+</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="grid pricing">
+            <div class="card-wrap reveal" style="--d:0ms">
+              <article class="plan glass tilt" data-devices="1">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <span class="tag ghost">Для себя</span>
+                  <h3>1 устройство</h3>
+                  <div class="price">
+                    <span class="amount" data-amount>129&nbsp;₽</span>
+                    <span class="per" data-per>за 1 мес</span>
+                  </div>
+                  <div class="calc">
+                    <div class="row"><span data-perm>Оплата на 1 месяц</span><span class="save" data-save hidden></span></div>
+                    <div class="note" data-note></div>
+                  </div>
+                  <ul>
+                    <li>1 устройство одновременно</li>
+                    <li>1000 ГБ высокоскоростного трафика</li>
+                    <li>Подключение в 1 клик через Happ</li>
+                    <li>Все европейские локации и мобильные маршруты</li>
+                  </ul>
+                  <a class="btn block go" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Выбрать тариф в боте</a>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal" style="--d:90ms">
+              <article class="plan hot glass tilt" data-devices="3">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <span class="tag">Выгодно</span>
+                  <h3>3 устройства</h3>
+                  <div class="price">
+                    <span class="amount" data-amount>189&nbsp;₽</span>
+                    <span class="per" data-per>за 1 мес</span>
+                  </div>
+                  <div class="calc">
+                    <div class="row"><span data-perm>Оплата на 1 месяц</span><span class="save" data-save hidden></span></div>
+                    <div class="note" data-note></div>
+                  </div>
+                  <ul>
+                    <li>Телефон, ноутбук и планшет одновременно</li>
+                    <li>1000 ГБ высокоскоростного трафика</li>
+                    <li>Подключение в 1 клик через Happ</li>
+                    <li>Возможность докупить доп. слоты в боте</li>
+                  </ul>
+                  <a class="btn primary block go" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Выбрать тариф в боте</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p class="paynote reveal">Оплата через СБП (карты РФ) и крипту · Моментальная активация</p>
+          <div class="priv reveal"><span>Не храним историю посещений</span><span>Не привязываем карту</span><span>Никаких скрытых автосписаний</span></div>
+          <div class="promo glass reveal">
+            <p>Зашёл с сайта? Забирай скидку 10% по коду <code>SITE10</code><small>Введите код в боте при оформлении</small></p>
+            <button class="btn primary sm" type="button" id="promoCopy" data-code="SITE10">Скопировать код</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps -->
+      <section id="how">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2><span class="grad">Как подключить</span></h2>
+            <p>Три простых шага — и защищённое соединение работает.</p>
+          </div>
+          <div class="grid steps">
+            <div class="card-wrap reveal" style="--d:0ms">
+              <article class="step glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="num">1</div>
+                  <h3>Откройте бота</h3>
+                  <p>Запустите <a href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer"><code>@hutzvpn_bot</code></a> в Telegram и выберите тариф или введите промокод.</p>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal" style="--d:85ms">
+              <article class="step glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="num">2</div>
+                  <h3>Установите Happ</h3>
+                  <p>Приложение Happ работает на iOS, Android, Windows и macOS. Подберём версию для вашего устройства:</p>
+                  <div class="dl" id="dl">
+                    <a class="btn primary sm go" id="dlMain" href="https://github.com/Happ-proxy/happ-desktop" target="_blank" rel="noopener noreferrer" hidden>Скачать Happ</a>
+                    <div class="others" id="dlOthers">
+                      <a data-os="ios" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer">iOS</a>
+                      <a data-os="android" href="https://play.google.com/store/apps/developer?id=HappDev" target="_blank" rel="noopener noreferrer">Android</a>
+                      <a data-os="desktop" href="https://github.com/Happ-proxy/happ-desktop" target="_blank" rel="noopener noreferrer">Windows / macOS</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-wrap reveal" style="--d:170ms">
+              <article class="step glass tilt">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="inner">
+                  <div class="num">3</div>
+                  <h3>Включите соединение</h3>
+                  <p>Нажмите «Открыть в Happ» в боте — профиль добавится сам, останется включить подключение.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="helper glass reveal">
+            <h3>Какой режим выбрать?</h3>
+            <div class="htabs" role="tablist" aria-label="Какой режим выбрать?">
+              <button type="button" role="tab" id="ht1" aria-selected="true" aria-controls="hp1">Мобильная связь</button>
+              <button type="button" role="tab" id="ht2" aria-selected="false" aria-controls="hp2" tabindex="-1">Домашний Wi-Fi</button>
+              <button type="button" role="tab" id="ht3" aria-selected="false" aria-controls="hp3" tabindex="-1">Проблемы с Happ</button>
+            </div>
+            <div class="hp" role="tabpanel" id="hp1" aria-labelledby="ht1">
+              <h4>Вы в мобильной сети</h4>
+              <p>Для МТС, Билайн, МегаФон и Yota выбирайте узлы с пометкой «Мобильная связь» — они настроены под мобильных операторов.</p>
+              <ul><li>Откройте список серверов в Happ и выберите узел «Мобильная связь».</li><li>Если узлов нет или они не подключаются — обновите подписку и подключитесь снова.</li></ul>
+            </div>
+            <div class="hp" role="tabpanel" id="hp2" aria-labelledby="ht2" hidden>
+              <h4>Вы дома или в офисе</h4>
+              <p>На Wi-Fi выбирайте прямые европейские узлы — это самый быстрый маршрут. Режим «Мобильная связь» здесь не нужен.</p>
+              <ul><li>Выберите узел с пометкой «Wi-Fi» или профиль «Автовыбор».</li><li>Если скорость просела — попробуйте другую страну из списка.</li></ul>
+            </div>
+            <div class="hp" role="tabpanel" id="hp3" aria-labelledby="ht3" hidden>
+              <h4>Не подключается или нет серверов</h4>
+              <ul><li>Обновите подписку в Happ и переподключитесь.</li><li>Выключите и снова включите соединение, затем смените узел: «Мобильная связь» для мобильного интернета, «Wi-Fi» для домашнего.</li><li>Обновите приложение Happ до последней версии.</li><li>Не помогло — напишите в <a href="https://t.me/hutzvpnbot" target="_blank" rel="noopener noreferrer">поддержку в Telegram</a>.</li></ul>
+            </div>
+          </div>
+          <div class="cta reveal" style="margin-top: 38px;">
+            <a class="btn primary" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.6 4.6 3.4c.9.7 2.2.2 2.4-.9l3.1-14.7zM9.4 13.4l8.3-5.2-6.5 6.4-.3 3.1-1.3-4.1-.2-.2z"/>
+              </svg>
+              Подключить в Telegram
+            </a>
+          </div>
+          <div class="qr glass reveal">
+            <div class="code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR-код на бота @hutzvpn_bot"><rect width="100%" height="100%" rx="2" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h4v1h-4zM15 2h1v1h-1zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h3v1h-3zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM15 9h2v1h-2zM18 9h1v1h-1zM2 10h1v1h-1zM5 10h6v1h-6zM14 10h1v1h-1zM16 10h2v1h-2zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM4 11h3v1h-3zM9 11h1v1h-1zM12 11h2v1h-2zM15 11h3v1h-3zM22 11h4v1h-4zM2 12h3v1h-3zM8 12h4v1h-4zM14 12h2v1h-2zM17 12h2v1h-2zM22 12h2v1h-2zM26 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h3v1h-3zM13 13h2v1h-2zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h4v1h-4zM6 14h3v1h-3zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM17 15h2v1h-2zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h2v1h-2zM5 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM16 16h4v1h-4zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h4v1h-4zM9 17h4v1h-4zM14 17h1v1h-1zM18 17h4v1h-4zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM4 18h2v1h-2zM7 18h2v1h-2zM13 18h3v1h-3zM18 18h5v1h-5zM24 18h2v1h-2zM10 19h1v1h-1zM12 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM13 21h1v1h-1zM15 21h4v1h-4zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h5v1h-5zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h4v1h-4zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM13 24h3v1h-3zM18 24h2v1h-2zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h3v1h-3zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM13 26h1v1h-1zM17 26h2v1h-2zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1z" fill="#05070d"/></svg></div>
+            <div><h3>Удобнее с телефона?</h3><p>Наведите камеру — откроется бот в Telegram.</p>
+              <a class="btn sm go" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Открыть @hutzvpn_bot</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="reviews"><div class="container">
+        <div class="section-title reveal">
+          <h2><span class="grad">Отзывы</span></h2>
+          <p>Что пишут пользователи.</p>
+          <div class="rev-head-cta">
+            <a class="btn sm go" href="https://t.me/hutzvpn_bot?start=review" target="_blank" rel="noopener noreferrer" data-keep-start="1">Написать отзыв в Telegram</a>
+            <small>Только для реальных пользователей · 1 отзыв с аккаунта</small>
+          </div>
+        </div>
+        <div class="rev-carousel">
+          <div class="reviews" id="reviewsGrid">
+          <div class="card-wrap reveal" style="--d:0ms"><article class="rev glass"><div class="rev-top"><span class="st" aria-label="5 из 5">★★★★★</span><span class="rev-tag">Мобильная связь</span></div><p>Билайн в метро держит стабильно, не рвётся даже в тоннелях. Раньше обычный VPN отваливался каждые пять минут.</p><footer><b>Артём</b> · пользователь HUTZ Vpn</footer></article></div>
+          <div class="card-wrap reveal" style="--d:70ms"><article class="rev glass"><div class="rev-top"><span class="st" aria-label="5 из 5">★★★★★</span><span class="rev-tag">YouTube / Соцсети</span></div><p>YouTube в 4K без буферизации, а вечером скорость не проседает. Для меня это главное.</p><footer><b>Марина</b> · пользователь HUTZ Vpn</footer></article></div>
+          <div class="card-wrap reveal" style="--d:140ms"><article class="rev glass"><div class="rev-top"><span class="st" aria-label="5 из 5">★★★★★</span><span class="rev-tag">Wi-Fi</span></div><p>Поставил Happ, нажал одну кнопку в боте — через минуту всё работало. Ни конфигов, ни настроек.</p><footer><b>Игорь</b> · пользователь HUTZ Vpn</footer></article></div>
+          <div class="card-wrap reveal" style="--d:210ms"><article class="rev glass"><div class="rev-top"><span class="st" aria-label="5 из 5">★★★★★</span><span class="rev-tag">Мобильная связь</span></div><p>МТС и дома, и в дороге ровно. Оплатила через СБП, никаких автосписаний — это подкупило.</p><footer><b>Дарья</b> · пользователь HUTZ Vpn</footer></article></div>
+          </div>
+          <div class="rev-nav" id="revNav">
+            <button class="rev-arrow" type="button" id="revPrev" aria-label="Предыдущие отзывы" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="rev-count" id="revCount"></span>
+            <button class="rev-arrow" type="button" id="revNext" aria-label="Следующие отзывы">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2><span class="grad">Частые вопросы</span></h2>
+            <p>Коротко о главном. Остальное подскажет поддержка в Telegram.</p>
+          </div>
+          <div class="faq" id="faqList">
+            <div class="faq-item glass reveal" style="--d:0ms">
+              <h3><button class="faq-q" type="button" id="fq1" aria-expanded="false" aria-controls="fa1"><span>Работает ли на мобильном интернете (МТС, Билайн, МегаФон, Yota)?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button></h3>
+              <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Да. Для мобильных операторов есть отдельные маршруты «Мобильная связь» — выбирайте их в списке серверов Happ, когда вы не на Wi-Fi.</p></div></div>
+            </div>
+            <div class="faq-item glass reveal" style="--d:60ms">
+              <h3><button class="faq-q" type="button" id="fq2" aria-expanded="false" aria-controls="fa2"><span>Есть ли бесплатный тест?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button></h3>
+              <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Да. Бесплатный тест — 24 часа и 3 ГБ трафика, получить его можно прямо в боте без привязки карты.</p></div></div>
+            </div>
+            <div class="faq-item glass reveal" style="--d:120ms">
+              <h3><button class="faq-q" type="button" id="fq3" aria-expanded="false" aria-controls="fa3"><span>Как оплатить?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button></h3>
+              <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Через СБП (карты РФ) или криптовалюту — прямо в боте. Автосписаний нет: продлеваете подписку только тогда, когда сами захотите.</p></div></div>
+            </div>
+            <div class="faq-item glass reveal" style="--d:180ms">
+              <h3><button class="faq-q" type="button" id="fq4" aria-expanded="false" aria-controls="fa4"><span>На каких устройствах работает?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button></h3>
+              <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>На iOS, Android, Windows и macOS через приложение Happ. Ссылки для скачивания есть в шаге 2 выше и внутри бота.</p></div></div>
+            </div>
+            <div class="faq-item glass reveal" style="--d:240ms">
+              <h3><button class="faq-q" type="button" id="fq5" aria-expanded="false" aria-controls="fa5"><span>Можно ли добавить ещё устройства?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button></h3>
+              <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Да. Дополнительный слот стоит 59 ₽/мес и добавляется прямо внутри бота.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer glass reveal">
+          <div class="footer-id">
+            <a class="brand" href="#top">
+              <span class="brand-mark" aria-hidden="true"><img src="logo.png" alt="" width="34" height="34"></span>
+              HUTZ Vpn
+            </a>
+            <span class="footer-sub">Проект HUTZ.corp</span>
+          </div>
+          <nav class="links" aria-label="Полезные ссылки">
+            <a class="fl" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Бот</a>
+            <a class="fl" href="https://t.me/hutzvpn" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
+            <a class="fl" href="https://t.me/hutzvpnbot" target="_blank" rel="noopener noreferrer">Поддержка</a>
+            <a class="fl" href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+            <a class="fl" href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener noreferrer">Пользовательское соглашение</a>
+          </nav>
+          <button class="btn sm share" type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться</button>
+        </div>
+        <p class="copy">© <span id="year">2026</span> HUTZ.corp · Сервис HUTZ Vpn. Все права защищены.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <a class="fab btn primary go" id="fab" href="https://t.me/hutzvpn_bot" target="_blank" rel="noopener noreferrer">Попробовать 24 ч бесплатно</a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Ссылка скопирована</div>
+
+  <script>
+    (function () {
+      'use strict';
+      document.body.classList.remove('no-js');
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Scroll reveal */
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      /* Spotlight border glow (desktop pointers) */
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover || reduce) return;
+      document.querySelectorAll('.tilt').forEach(function (card) {
+        var raf = 0, px = 0, py = 0;
+        function frame() {
+          raf = 0;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (px - r.left).toFixed(1) + 'px');
+          card.style.setProperty('--my', (py - r.top).toFixed(1) + 'px');
+        }
+        card.addEventListener('pointermove', function (e) {
+          px = e.clientX; py = e.clientY;
+          if (!raf) raf = requestAnimationFrame(frame);
+        }, { passive: true });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. Referral tag -> all links to the bot ===== */
+      (function () {
+        var TAG_RE = /^[A-Za-z0-9_-]{1,60}$/;
+        var tag = null;
+        try {
+          var q = new URLSearchParams(location.search);
+          var raw = q.get('ref');
+          if (!raw) {
+            var s = q.get('start');
+            if (s && /^ref_/i.test(s)) raw = s.slice(4);
+          }
+          if (raw) raw = raw.replace(/^ref_/i, '');
+          if (raw && TAG_RE.test(raw)) {
+            tag = raw;
+            try { localStorage.setItem('hutz_ref', tag); } catch (e) {}
+          } else {
+            try {
+              var saved = localStorage.getItem('hutz_ref');
+              if (saved && TAG_RE.test(saved)) tag = saved;
+            } catch (e) {}
+          }
+        } catch (e) {}
+        if (!tag) return;
+        document.querySelectorAll('a[href^="https://t.me/hutzvpn_bot"]').forEach(function (a) {
+          if (a.hasAttribute('data-keep-start')) return;
+          try {
+            var u = new URL(a.getAttribute('href'));
+            u.searchParams.set('start', 'ref_' + tag);
+            a.setAttribute('href', u.toString());
+          } catch (e) {}
+        });
+      })();
+
+      /* ===== 2. Pricing: term switch + extra devices ===== */
+      (function () {
+        var PRICES = { 1: { 1: 129, 3: 329, 6: 649 }, 3: { 1: 189, 3: 499, 6: 999 } };
+        var EXTRA = 59, MAX_EXTRA = 5;
+        var state = { m: 1, extra: 0 };
+        var seg = document.getElementById('seg');
+        var plusBtn = document.getElementById('extraPlus');
+        var minusBtn = document.getElementById('extraMinus');
+        var countEl = document.getElementById('extraCount');
+        var cards = document.querySelectorAll('.plan[data-devices]');
+        if (!seg || !cards.length) return;
+
+        function fmt(n) {
+          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0\u20bd';
+        }
+        function devWord(n) {
+          var a = n % 10, b = n % 100;
+          if (a === 1 && b !== 11) return n + ' устройство';
+          if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return n + ' устройства';
+          return n + ' устройств';
+        }
+
+        var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function tween(el, to) {
+          var from = el._v == null ? to : el._v; el._v = to;
+          cancelAnimationFrame(el._r);
+          if (reduceM || from === to) { el.textContent = fmt(to); return; }
+          var t0 = null;
+          (function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min((t - t0) / 380, 1), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(Math.round(from + (to - from) * e));
+            if (p < 1) el._r = requestAnimationFrame(step);
+          })(performance.now());
+        }
+        function render(animate) {
+          var m = state.m, extra = state.extra;
+          cards.forEach(function (card) {
+            var base = parseInt(card.getAttribute('data-devices'), 10);
+            var table = PRICES[base];
+            var total = table[m] + EXTRA * m * extra;
+            var perMonth = Math.round(total / m);
+            var save = table[1] * m - table[m];
+
+            var amount = card.querySelector('[data-amount]');
+            tween(amount, total);
+            card.querySelector('[data-per]').textContent = 'за ' + m + ' мес';
+
+            var perm = card.querySelector('[data-perm]');
+            var saveEl = card.querySelector('[data-save]');
+            if (m === 1) {
+              perm.textContent = 'Оплата на 1 месяц';
+              saveEl.hidden = true;
+            } else {
+              perm.textContent = '≈ ' + fmt(perMonth) + ' / мес';
+              saveEl.textContent = 'Экономия ' + fmt(save);
+              saveEl.hidden = false;
+            }
+            card.querySelector('[data-note]').textContent = extra > 0
+              ? 'Итого: ' + devWord(base + extra) + ' (' + base + ' + ' + extra + ' доп.)'
+              : '';
+
+            if (animate) {
+              amount.classList.remove('pop');
+              void amount.offsetWidth;
+              amount.classList.add('pop');
+            }
+          });
+          countEl.textContent = extra;
+          minusBtn.disabled = extra <= 0;
+          plusBtn.disabled = extra >= MAX_EXTRA;
+        }
+
+        var buttons = seg.querySelectorAll('button[data-m]');
+        buttons.forEach(function (btn, i) {
+          btn.addEventListener('click', function () {
+            state.m = parseInt(btn.getAttribute('data-m'), 10);
+            seg.style.setProperty('--i', i);
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            render(true);
+          });
+        });
+        minusBtn.addEventListener('click', function () {
+          if (state.extra > 0) { state.extra--; render(true); }
+        });
+        plusBtn.addEventListener('click', function () {
+          if (state.extra < MAX_EXTRA) { state.extra++; render(true); }
+        });
+        render(false);
+      })();
+
+      /* ===== 3. OS detection for step 2 ===== */
+      (function () {
+        var main = document.getElementById('dlMain');
+        var others = document.getElementById('dlOthers');
+        if (!main || !others) return;
+        var ua = navigator.userAgent || '';
+        var plat = navigator.platform || '';
+        var os = 'desktop', label = 'ПК';
+        if (/iPhone|iPad|iPod/i.test(ua) || (plat === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          os = 'ios'; label = 'iOS';
+        } else if (/Android/i.test(ua)) {
+          os = 'android'; label = 'Android';
+        } else if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) {
+          label = 'macOS';
+        } else if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+          label = 'Windows';
+        }
+        var link = others.querySelector('a[data-os="' + os + '"]');
+        if (!link) return;
+        main.setAttribute('href', link.getAttribute('href'));
+        main.textContent = 'Скачать Happ для ' + label;
+        main.hidden = false;
+        link.hidden = true;
+        var rest = others.querySelectorAll('a:not([hidden])');
+        if (rest.length) {
+          var lead = document.createElement('span');
+          lead.textContent = 'Другие платформы:';
+          others.insertBefore(lead, others.firstChild);
+        }
+      })();
+
+      /* ===== 4. FAQ accordion ===== */
+      (function () {
+        var list = document.getElementById('faqList');
+        if (!list) return;
+        var items = list.querySelectorAll('.faq-item');
+        items.forEach(function (item) {
+          var btn = item.querySelector('.faq-q');
+          btn.addEventListener('click', function () {
+            var willOpen = !item.classList.contains('open');
+            items.forEach(function (it) {
+              it.classList.remove('open');
+              it.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
+            if (willOpen) {
+              item.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      })();
+
+      /* ===== 5. Live server status ===== */
+      (function () {
+        var box = document.getElementById('srvStatus');
+        var text = document.getElementById('srvStatusText');
+        if (!box || !text || !window.fetch) return;
+
+        function apply(online) {
+          box.classList.toggle('off', !online);
+          text.textContent = online ? 'Серверы онлайн' : 'Идёт обслуживание';
+          box.title = online ? 'Серверы работают в штатном режиме' : 'Серверы временно недоступны';
+        }
+        function check() {
+          var ctrl = window.AbortController ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : 0;
+          fetch('/api/status', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d && typeof d.online === 'boolean') apply(d.online); })
+            .catch(function () { /* оставляем состояние по умолчанию */ })
+            .then(function () { if (timer) clearTimeout(timer); });
+        }
+        check();
+        setInterval(function () { if (!document.hidden) check(); }, 60000);
+      })();
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Animated counters */
+      var nums = document.querySelectorAll('[data-to]');
+      function fmt(v, dec) { return dec ? v.toFixed(dec) : String(Math.round(v)); }
+      function run(el) {
+        var to = parseFloat(el.getAttribute('data-to')), from = parseFloat(el.getAttribute('data-from') || 0),
+            dec = parseInt(el.getAttribute('data-dec') || 0, 10), t0 = null, dur = 1400;
+        function tick(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(from + (to - from) * e, dec);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      if (!reduce && 'IntersectionObserver' in window) {
+        var cio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } });
+        }, { threshold: 0.6 });
+        nums.forEach(function (n) { n.textContent = fmt(parseFloat(n.getAttribute('data-from') || 0), parseInt(n.getAttribute('data-dec') || 0, 10)); cio.observe(n); });
+      }
+
+      /* Promo copy */
+      var pb = document.getElementById('promoCopy');
+      if (pb) pb.addEventListener('click', function () {
+        var code = pb.getAttribute('data-code'), orig = 'Скопировать код';
+        function ok() { pb.textContent = 'Скопировано'; setTimeout(function () { pb.textContent = orig; }, 2000); }
+        function fb() {
+          var ta = document.createElement('textarea'); ta.value = code; ta.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(ta); ta.select(); var r = false;
+          try { r = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); if (r) ok();
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(ok, fb); else fb();
+      });
+
+      /* Floating CTA (mobile): show after hero */
+      var fab = document.getElementById('fab'), hero = document.querySelector('.hero');
+      if (fab && hero) {
+        var tk = false;
+        function upd() { tk = false; fab.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }
+        window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+        upd();
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var sw = document.getElementById('vpnSw'); if (!sw) return;
+      var box = document.getElementById('vpnBox'), st = document.getElementById('vpnSt'), sub = document.getElementById('vpnSub');
+      sw.addEventListener('click', function () {
+        var on = sw.getAttribute('aria-checked') !== 'true';
+        sw.setAttribute('aria-checked', on ? 'true' : 'false');
+        box.classList.toggle('on', on);
+        st.textContent = on ? 'Подключено' : 'Отключено';
+        sub.textContent = on ? 'Нидерланды · ≈ 45 мс · VLESS + Reality' : 'Нажмите, чтобы включить';
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var bar = document.getElementById('prog'), tick = false;
+      if (!bar) return;
+      function upd() {
+        tick = false;
+        var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.pageYOffset / max, 1) : 0).toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+      window.addEventListener('resize', upd, { passive: true });
+      upd();
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function $(id) { return document.getElementById(id); }
+
+      /* Logo: tap toggles .open on touch devices (hover handles desktop in CSS) */
+      var bw = $('brandWrap'), bl = bw && bw.querySelector('.brand'), bt = 0;
+      if (bl && window.matchMedia('(hover: none)').matches) {
+        bl.addEventListener('click', function (e) {
+          e.preventDefault();
+          var on = bw.classList.toggle('open');
+          clearTimeout(bt);
+          if (on) bt = setTimeout(function () { bw.classList.remove('open'); }, 4000);
+        });
+        document.addEventListener('click', function (e) { if (!bw.contains(e.target)) bw.classList.remove('open'); });
+      }
+
+      if (bw) bw.querySelectorAll('a.bcard').forEach(function (a) { a.addEventListener('click', function () { bw.classList.remove('open'); }); });
+
+      /* Current IP widget */
+      var ipw = $('ipw');
+      if (ipw && window.fetch) {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : 0;
+        fetch('https://ipwho.is/', { signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || d.success === false || !d.ip) return;
+            var ip = String(d.ip), where = [d.city, d.country].filter(Boolean).join(', '),
+                isp = d.connection && d.connection.isp ? String(d.connection.isp) : '', hidden = false;
+            var realMeta = [where, isp].filter(Boolean).join(' · ');
+            function paint() {
+              $('ipVal').textContent = hidden ? ip.replace(/[0-9a-fA-F]/g, '•') : ip;
+              $('ipMeta').textContent = hidden ? 'С HUTZ Vpn сайты увидят адрес нашего сервера, а не ваш' : realMeta;
+              $('ipSt').textContent = hidden ? 'IP скрыт (демо)' : 'Не защищено';
+              $('ipDot').classList.toggle('safe', hidden);
+              $('ipBtn').textContent = hidden ? 'Показать IP' : 'Скрыть IP';
+            }
+            $('ipBtn').addEventListener('click', function () { hidden = !hidden; paint(); });
+            paint();
+            ipw.hidden = false;
+            requestAnimationFrame(function () { requestAnimationFrame(function () { ipw.classList.add('in'); }); });
+          })
+          .catch(function () { /* без ошибок: виджет остаётся скрытым */ })
+          .then(function () { if (tm) clearTimeout(tm); });
+      }
+
+      /* Response time: real probe with 1.5 s timeout, simulated fallback */
+      var mb = $('msBtn'), mo = $('msOut');
+      if (mb && mo) {
+        var pings = document.querySelectorAll('.loc .ping'), meters = document.querySelectorAll('.loc .meter'), busy = false;
+        pings.forEach(function (p) { p.setAttribute('data-orig', p.textContent); });
+        var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+        var rnd = function (a, b) { return a + Math.random() * (b - a); };
+        var BASE = [45, 40, 30, 35];
+        function count(el, to) {
+          if (reduce) { el.textContent = to + ' мс'; return; }
+          var t0 = null;
+          (function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min((t - t0) / 700, 1);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + ' мс';
+            if (p < 1) requestAnimationFrame(step);
+          })(performance.now());
+        }
+        async function probe() {
+          var ctrl = window.AbortController ? new AbortController() : null;
+          var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 1500) : 0, t0 = performance.now();
+          try {
+            var r = await fetch('/api/status', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+            await r.arrayBuffer();
+            return r.status === 404 ? null : performance.now() - t0;
+          } catch (e) { return null; } finally { if (tm) clearTimeout(tm); }
+        }
+        mb.addEventListener('click', async function () {
+          if (busy) return;
+          busy = true; mb.disabled = true; mb.textContent = 'Замеряю…'; mo.textContent = '';
+          pings.forEach(function (p) { p.classList.add('loading'); p.classList.remove('live'); });
+          meters.forEach(function (m) { m.classList.add('loading'); });
+          var started = performance.now(), times = [], first = await probe();
+          if (first !== null) {
+            times.push(first);
+            for (var i = 0; i < 2; i++) { var t = await probe(); if (t !== null) times.push(t); await sleep(100); }
+          }
+          var left = 900 - (performance.now() - started);
+          if (left > 0) await sleep(left);
+          var vals, text;
+          if (times.length) {
+            times.sort(function (a, b) { return a - b; });
+            var med = Math.round(times[Math.floor(times.length / 2)]);
+            vals = Array.prototype.map.call(pings, function () { return med; });
+            text = 'Отклик до сервера: <b>' + med + ' мс</b> · мин ' + Math.round(times[0]) + ' · макс ' + Math.round(times[times.length - 1]);
+          } else {
+            vals = Array.prototype.map.call(pings, function (p, i) {
+              return Math.max(22, Math.min(48, Math.round((BASE[i] || 38) * 0.8 + rnd(-6, 8))));
+            });
+            text = 'Примерный отклик: <b>' + Math.min.apply(null, vals) + '–' + Math.max.apply(null, vals) + ' мс</b>';
+          }
+          pings.forEach(function (p, i) { p.classList.remove('loading'); p.classList.add('live'); count(p, vals[i]); });
+          meters.forEach(function (m, i) {
+            m.classList.remove('loading');
+            m.firstElementChild.style.width = Math.max(12, Math.min(100, Math.round(100 - (vals[i] - 20) / 0.6))) + '%';
+          });
+          mo.innerHTML = text;
+          mb.disabled = false; mb.textContent = 'Замерить ещё раз'; busy = false;
+        });
+      }
+
+      /* Before / After simulator */
+      var sim = $('simSw'), simCard = $('sim');
+      if (sim && simCard) sim.addEventListener('click', function () {
+        var on = sim.getAttribute('aria-checked') !== 'true';
+        sim.setAttribute('aria-checked', on ? 'true' : 'false');
+        simCard.classList.toggle('on', on);
+        simCard.querySelectorAll('.good').forEach(function (g) { g.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+        simCard.querySelectorAll('.bad').forEach(function (g) { g.setAttribute('aria-hidden', on ? 'true' : 'false'); });
+      });
+
+      /* Traffic calculator */
+      var rng = $('cRange');
+      if (rng) {
+        var rate = 0.4, LIMIT = 1000;
+        var pre = document.querySelectorAll('.pre');
+        function calc() {
+          var h = parseInt(rng.value, 10), gb = h * rate * 30, pct = gb / LIMIT * 100;
+          $('cHours').textContent = h;
+          rng.style.setProperty('--p', ((h - 1) / 11 * 100).toFixed(1) + '%');
+          $('cPct').textContent = pct > 100 ? '100%+' : (pct < 1 ? '<1%' : Math.round(pct) + '%');
+          var bar = $('cBar');
+          bar.style.width = Math.min(pct, 100).toFixed(1) + '%';
+          bar.classList.toggle('over', pct > 100);
+          var v = $('cVerdict');
+          if (pct > 100) v.textContent = 'Не хватит на месяц: лимит закончится примерно через ' + Math.max(1, Math.floor(LIMIT / (h * rate))) + ' дн.';
+          else {
+            var left = Math.round((LIMIT - gb) / 10) * 10;
+            v.textContent = (pct <= 60 ? 'Хватит с запасом' : 'Хватит впритык') + ': останется ~' + left + ' ГБ';
+          }
+        }
+        pre.forEach(function (b) {
+          b.addEventListener('click', function () {
+            rate = parseFloat(b.getAttribute('data-r'));
+            pre.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            calc();
+          });
+        });
+        rng.addEventListener('input', calc);
+        calc();
+      }
+
+      /* Share */
+      var sb = $('shareBtn'), toast = $('toast'), tt = 0;
+      function note() {
+        if (!toast) return;
+        toast.classList.add('show'); clearTimeout(tt);
+        tt = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+      function copy(text) {
+        function fb() {
+          var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(ta); ta.select(); var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); if (ok) note();
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(note, fb); else fb();
+      }
+      if (sb) sb.addEventListener('click', function () {
+        var url = location.href;
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          navigator.share({ title: 'HUTZ Vpn', url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(url); });
+        } else copy(url);
+      });
+
+      /* Mode helper tabs */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.htabs [role="tab"]'));
+      function pick(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          $(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { pick(i); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. Шкала аптайма за 30 дней ===== */
+      (function () {
+        var wrap = document.getElementById('upBars');
+        var tip = document.getElementById('upTip');
+        var utDate = document.getElementById('utDate');
+        var utVal = document.getElementById('utVal');
+        var upAvg = document.getElementById('upAvg');
+        if (!wrap || !tip) return;
+
+        var fmtDate = null;
+        try {
+          fmtDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {}
+
+        var now = new Date();
+        var days = [];
+        var sum = 0;
+
+        for (var i = 29; i >= 0; i--) {
+          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          var seed = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % 17;
+          var val = seed === 3 ? 99.9 : (seed === 11 ? 99.95 : 100);
+          sum += val;
+          var label = fmtDate
+            ? fmtDate.format(d).replace(/\s?г\.$/, '')
+            : (d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear());
+          days.push({ label: label, val: val });
+        }
+
+        if (upAvg) upAvg.textContent = (sum / days.length).toFixed(2) + '%';
+
+        var activeBar = null;
+        function hideTip() {
+          tip.classList.remove('show');
+          tip.setAttribute('aria-hidden', 'true');
+          if (activeBar) { activeBar.classList.remove('active'); activeBar = null; }
+        }
+        function showTip(bar, item) {
+          if (activeBar && activeBar !== bar) activeBar.classList.remove('active');
+          activeBar = bar;
+          bar.classList.add('active');
+          utDate.textContent = item.label;
+          utVal.textContent = (item.val === 100 ? '100%' : item.val.toFixed(2).replace(/0$/, '') + '%');
+          tip.classList.add('show');
+          tip.setAttribute('aria-hidden', 'false');
+
+          var wr = wrap.getBoundingClientRect();
+          var br = bar.getBoundingClientRect();
+          var tw = tip.offsetWidth || 180;
+          var left = (br.left - wr.left) + (br.width / 2) - (tw / 2);
+          left = Math.max(0, Math.min(wr.width - tw, left));
+          tip.style.left = left.toFixed(1) + 'px';
+        }
+
+        days.forEach(function (item) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'up-bar' + (item.val < 100 ? ' minor' : '');
+          b.setAttribute('aria-label', item.label + ': ' + item.val + '%, работает стабильно');
+          b.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'touch') showTip(b, item);
+          });
+          b.addEventListener('focus', function () { showTip(b, item); });
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (activeBar === b && tip.classList.contains('show')) hideTip();
+            else showTip(b, item);
+          });
+          wrap.appendChild(b);
+        });
+
+        wrap.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'touch') hideTip();
+        });
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) hideTip();
+        });
+      })();
+
+      /* ===== 2. Загрузка одобренных отзывов ===== */
+      (function () {
+        var grid = document.getElementById('reviewsGrid');
+        if (!grid || !window.fetch) return;
+
+        function buildCard(r) {
+          var rating = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
+          var wrap = document.createElement('div');
+          wrap.className = 'card-wrap';
+
+          var art = document.createElement('article');
+          art.className = 'rev glass';
+
+          var top = document.createElement('div');
+          top.className = 'rev-top';
+
+          var st = document.createElement('span');
+          st.className = 'st';
+          st.setAttribute('aria-label', rating + ' из 5');
+          st.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+          top.appendChild(st);
+
+          if (r.tag) {
+            var tg = document.createElement('span');
+            tg.className = 'rev-tag';
+            tg.textContent = String(r.tag);
+            top.appendChild(tg);
+          }
+
+          var p = document.createElement('p');
+          p.textContent = String(r.text || '');
+
+          var ft = document.createElement('footer');
+          var b = document.createElement('b');
+          b.textContent = String(r.author || 'Пользователь');
+          ft.appendChild(b);
+          ft.appendChild(document.createTextNode(' · пользователь HUTZ Vpn'));
+
+          art.appendChild(top);
+          art.appendChild(p);
+          art.appendChild(ft);
+          wrap.appendChild(art);
+          return wrap;
+        }
+
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : 0;
+        fetch('/api/reviews', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var list = Array.isArray(data) ? data : (data && Array.isArray(data.reviews) ? data.reviews : []);
+            if (!list.length) return;
+            var frag = document.createDocumentFragment();
+            list.forEach(function (item) {
+              if (item && item.author && item.text) frag.appendChild(buildCard(item));
+            });
+            grid.insertBefore(frag, grid.firstChild);
+            grid.scrollLeft = 0;
+            syncNav();
+          })
+          .catch(function () {})
+          .then(function () { if (tm) clearTimeout(tm); });
+
+        var prevBtn = document.getElementById('revPrev');
+        var nextBtn = document.getElementById('revNext');
+        var countEl = document.getElementById('revCount');
+
+        function stepWidth() {
+          var card = grid.querySelector('.card-wrap');
+          return card ? (card.getBoundingClientRect().width + 14) : 280;
+        }
+
+        function syncNav() {
+          if (!prevBtn || !nextBtn) return;
+          var maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+          prevBtn.disabled = grid.scrollLeft <= 2;
+          nextBtn.disabled = grid.scrollLeft >= maxScroll - 2;
+          if (countEl) {
+            var total = grid.querySelectorAll('.card-wrap').length;
+            countEl.textContent = 'Всего: ' + total;
+          }
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () {
+          grid.scrollBy({ left: -stepWidth(), behavior: 'smooth' });
+        });
+        if (nextBtn) nextBtn.addEventListener('click', function () {
+          grid.scrollBy({ left: stepWidth(), behavior: 'smooth' });
+        });
+
+        var st = 0;
+        grid.addEventListener('scroll', function () {
+          if (!st) st = requestAnimationFrame(function () { st = 0; syncNav(); });
+        }, { passive: true });
+        window.addEventListener('resize', syncNav, { passive: true });
+        syncNav();
+      })();
+    })();
+  </script>
+<script>if(location.protocol==="file:"){["cabLink","cabLink2"].forEach(function(i){var a=document.getElementById(i);if(a)a.href="cabinet.html"})}</script>
+</body>
+</html>

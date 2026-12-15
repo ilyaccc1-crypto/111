@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Личный кабинет — HUTZ Vpn</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+  <style>
+    :root{--bg:#09090b;--card:#111114;--line:rgba(255,255,255,.08);--line-hot:rgba(59,130,246,.5);--text:#fafafa;--dim:rgba(250,250,250,.64);--muted:rgba(250,250,250,.42);
+      --accent:#3b82f6;--soft:rgba(59,130,246,.12);--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--spring:cubic-bezier(.22,1,.36,1)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
+    html{background:var(--bg);-webkit-text-size-adjust:100%}
+    body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;overflow-x:hidden;
+      background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed;-webkit-font-smoothing:antialiased;
+      padding:calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+    a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(760px,100%);margin:0 auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+    .mark{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+    .mark img{display:block;width:100%;height:100%;object-fit:cover}
+    .top-r{display:flex;gap:6px;align-items:center}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:14px;transition:border-color .35s var(--spring),box-shadow .35s var(--spring);animation:in .6s var(--spring) both}
+    .card:hover{border-color:rgba(59,130,246,.35)}
+    @keyframes in{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+    h1{font-size:clamp(24px,6vw,30px);font-weight:750;letter-spacing:-.035em;line-height:1.15}
+    h2{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+    .sub{color:var(--dim);font-size:15px;margin-top:8px}
+    .muted{color:var(--muted);font-size:13.5px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;font:inherit;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--text);cursor:pointer;
+      border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#18181b;transition:transform .4s var(--spring),background-color .3s,border-color .3s,opacity .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .btn:hover{transform:translate3d(0,-2px,0);background:#222226;border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:scale(.97);transition-duration:.14s}
+    .btn.primary{background:#fff;color:#09090b;border-color:#fff}
+    .btn.primary:hover{background:#e4e4e7}
+    .btn.sm{min-height:38px;padding:7px 14px;font-size:13.5px;border-radius:10px}
+    .btn.danger{color:#fca5a5;border-color:rgba(239,68,68,.35)}
+    .btn.block{width:100%}
+    .btn[disabled]{opacity:.5;pointer-events:none}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .between{justify-content:space-between}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+    .badge i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+    .badge.ok{color:#86efac;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)}.badge.ok i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+    .badge.warn{color:#fcd34d;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}.badge.warn i{background:var(--warn)}
+    .badge.bad{color:#fca5a5;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08)}.badge.bad i{background:var(--bad)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .stat{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .stat b{display:block;font-size:19px;letter-spacing:-.02em;margin-top:2px}
+    .stat span{font-size:12.5px;color:var(--muted)}
+    .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:16px}
+    .bar>i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .8s var(--spring)}
+    .bar.hot>i{background:var(--warn)}.bar.full>i{background:var(--bad)}
+    .banner{margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--soft);border:1px solid rgba(59,130,246,.3);font-size:14px}
+    code.link{display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#bfdbfe;word-break:break-all;user-select:all;-webkit-user-select:all}
+    .list{display:grid;gap:8px}
+    .item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .item small{display:block;color:var(--muted);font-size:12.5px}
+    .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+    .tab{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+    .tab[aria-selected=true]{background:var(--soft);border-color:var(--line-hot);color:var(--text)}
+    .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;cursor:pointer;transition:border-color .3s,transform .4s var(--spring)}
+    .opt:hover{border-color:var(--line-hot);transform:translate3d(0,-2px,0)}
+    .opt b{font-size:18px;letter-spacing:-.02em}.opt span{font-size:12.5px;color:var(--muted)}.opt s{color:var(--muted);font-weight:500;font-size:13px;margin-right:6px}
+    .extra{margin-top:10px}
+    .field{display:flex;gap:8px}
+    input[type=text]{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0c0c0f;color:var(--text);font:inherit;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+    input[type=text]::placeholder{text-transform:none;letter-spacing:0;color:var(--muted)}
+    .msg{margin-top:10px;font-size:14px;min-height:20px}.msg.ok{color:#86efac}.msg.bad{color:#fca5a5}
+    .pay{display:grid;gap:10px;margin-top:14px;padding:16px;border-radius:14px;background:var(--soft);border:1px solid rgba(59,130,246,.3)}
+    .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;animation:sp .8s linear infinite;display:inline-block}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}
+    td:last-child{text-align:right;white-space:nowrap}
+    .scroll{overflow-x:auto}
+    .hero{text-align:center;padding:34px 22px}
+    .hero .btn{margin-top:22px}
+    .toast{position:fixed;z-index:10;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;border:1px solid rgba(59,130,246,.5);background:var(--card);box-shadow:0 14px 36px rgba(0,0,0,.5);opacity:0;transform:translate3d(-50%,16px,0);pointer-events:none;transition:opacity .4s var(--spring),transform .5s var(--spring)}
+    .toast.show{opacity:1;transform:translate3d(-50%,0,0)}
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}footer a{text-decoration:underline;text-underline-offset:3px;margin:0 6px}
+    @media(max-width:560px){.stats,.opts{grid-template-columns:1fr}.card{padding:18px}.top{padding-left:12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="HUTZ Vpn — на главную">
+      <span class="mark" aria-hidden="true"><img src="logo.png" alt="" width="30" height="30"></span>
+      HUTZ Vpn
+    </a>
+    <div class="top-r">
+      <a class="btn sm" href="/">На сайт</a>
+      <button class="btn sm" id="logout" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <div class="card hero"><span class="spin" aria-hidden="true"></span><p class="muted" style="margin-top:10px">Загружаем…</p></div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app'), toastEl = document.getElementById('toast'), logoutBtn = document.getElementById('logout');
+  var S = { data: null, tab: 0, pending: null, unbind: null, loginTimer: 0, payTimer: 0, tick: 0 };
+
+  /* ---------- утилиты ---------- */
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return n;
+  }
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function api(path, body) {
+    var opt = body === undefined ? { credentials: 'same-origin' } :
+      { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'hutz' }, body: JSON.stringify(body || {}) };
+    if (path === '/logout' || path === '/login/start') opt = { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'hutz' } };
+    return fetch('/api/cab' + path, opt).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'Ошибка сервера' }; }).then(function (j) { j.status_code = r.status; return j; });
+    }, function () { return { ok: false, error: 'Нет соединения с сервером', status_code: 0 }; });
+  }
+  function fmtBytes(b) { return (b / 1073741824).toFixed(b >= 10737418240 ? 0 : 2).replace('.', ',') + ' ГБ'; }
+  function fmtDur(sec) {
+    if (sec <= 0) return '0 мин';
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+    if (d) return d + ' дн. ' + h + ' ч';
+    if (h) return h + ' ч ' + m + ' мин';
+    return Math.max(1, m) + ' мин';
+  }
+  function fmtDate(ts) {
+    var d = new Date(ts * 1000), p = function (x) { return (x < 10 ? '0' : '') + x; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function copy(text) {
+    function fb() {
+      var ta = el('textarea', { readonly: true, style: 'position:fixed;opacity:0' }); ta.value = text; document.body.appendChild(ta);
+      ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); if (ok) toast('Скопировано');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast('Скопировано'); }, fb); else fb();
+  }
+  function planName(key) {
+    if (key === 'x') return 'Доп. устройство';
+    var m = /^d(\d+)m(\d+)$/.exec(key || ''); return m ? m[1] + ' устр. · ' + m[2] + ' мес.' : key;
+  }
+  function stopTimers() { clearInterval(S.loginTimer); clearInterval(S.payTimer); }
+
+  /* ---------- вход ---------- */
+  function renderLogin(info) {
+    stopTimers(); logoutBtn.hidden = true; app.textContent = '';
+    var box = el('div', { class: 'card hero' },
+      el('h1', { text: 'Личный кабинет' }),
+      el('p', { class: 'sub', text: 'Подписка, трафик, устройства и оплата — всё в одном месте. Вход через Telegram, без паролей.' }));
+    var status = el('p', { class: 'muted', style: 'margin-top:14px' });
+    var btn = el('button', { class: 'btn primary', type: 'button', text: 'Войти через Telegram' });
+    btn.addEventListener('click', function () { start(); });
+    box.appendChild(btn); box.appendChild(status);
+    if (info) status.textContent = info;
+    app.appendChild(box);
+
+    function start() {
+      btn.disabled = true; status.textContent = 'Готовим ссылку…';
+      api('/login/start', null).then(function (r) {
+        if (!r.ok) { btn.disabled = false; status.textContent = r.error || 'Не удалось начать вход'; return; }
+        btn.hidden = true; status.textContent = '';
+        var open = el('a', { class: 'btn primary', href: r.url, target: '_blank', rel: 'noopener noreferrer', text: 'Открыть Telegram и подтвердить' });
+        var wait = el('p', { class: 'muted', style: 'margin-top:14px' }, el('span', { class: 'spin' }), ' Ждём подтверждения в боте…');
+        var again = el('button', { class: 'btn sm', type: 'button', style: 'margin-top:14px', text: 'Отменить', onclick: function () { stopTimers(); renderLogin(); } });
+        box.appendChild(open); box.appendChild(wait); box.appendChild(el('div', null, again));
+        var t0 = Date.now();
+        S.loginTimer = setInterval(function () {
+          if (Date.now() - t0 > r.ttl * 1000) { stopTimers(); renderLogin('Время ожидания вышло. Попробуйте ещё раз.'); return; }
+          api('/login/poll?token=' + encodeURIComponent(r.token)).then(function (p) {
+            if (p.ok && p.status === 'ok') { stopTimers(); load(); }
+            else if (p.ok && p.status === 'expired') { stopTimers(); renderLogin('Ссылка устарела. Попробуйте ещё раз.'); }
+          });
+        }, 2000);
+      });
+    }
+  }
+
+  /* ---------- кабинет ---------- */
+  function statusBadge(u) {
+    var m = { active: [u.plan === 'trial' ? 'Тестовый период' : 'Подписка активна', 'ok'], expired: ['Срок истёк', 'warn'], banned: ['Доступ заблокирован', 'bad'], 'new': ['Подписка не оформлена', ''] }[u.status] || ['—', ''];
+    return el('span', { class: 'badge ' + m[1] }, el('i'), m[0]);
+  }
+
+  function cardStatus(d) {
+    var u = d.user, c = el('section', { class: 'card' });
+    c.appendChild(el('div', { class: 'row between' },
+      el('div', null, el('h1', { text: u.username ? '@' + u.username : 'Ваш аккаунт' }), el('p', { class: 'muted', text: 'ID ' + u.tg_id })),
+      statusBadge(u)));
+    if (u.status === 'active') {
+      var left = u.expires_at - u.now - (Math.floor(Date.now() / 1000) - S.loadedAt);
+      var timeEl = el('b', { text: fmtDur(left) });
+      var traffic = u.used_bytes == null ? '—' : fmtBytes(u.used_bytes) + ' / ' + fmtBytes(u.limit_bytes);
+      c.appendChild(el('div', { class: 'stats' },
+        el('div', { class: 'stat' }, el('span', { text: 'Осталось' }), timeEl),
+        el('div', { class: 'stat' }, el('span', { text: 'Действует до' }), el('b', { text: fmtDate(u.expires_at), style: 'font-size:15px' })),
+        el('div', { class: 'stat' }, el('span', { text: 'Устройства' }), el('b', { text: d.devices.length + ' / ' + u.device_limit }))));
+      if (u.used_bytes != null && u.limit_bytes) {
+        var pct = Math.min(100, u.used_bytes / u.limit_bytes * 100);
+        c.appendChild(el('div', { class: 'bar' + (pct >= 100 ? ' full' : pct >= 80 ? ' hot' : '') }, el('i', { style: 'width:' + pct.toFixed(1) + '%' })));
+        c.appendChild(el('p', { class: 'muted', style: 'margin-top:8px', text: 'Трафик: ' + traffic }));
+      }
+      clearInterval(S.tick);
+      S.tick = setInterval(function () {
+        var l = u.expires_at - Math.floor(Date.now() / 1000);
+        timeEl.textContent = fmtDur(l);
+      }, 30000);
+    } else if (u.status === 'expired') {
+      c.appendChild(el('p', { class: 'sub', text: 'Срок доступа закончился. Продлите подписку ниже или активируйте промокод.' }));
+    } else if (u.status === 'banned') {
+      c.appendChild(el('p', { class: 'sub', text: 'Доступ заблокирован. Если это ошибка — напишите в поддержку.' }));
+      c.appendChild(el('a', { class: 'btn', style: 'margin-top:14px', href: d.info.support, target: '_blank', rel: 'noopener noreferrer', text: 'Поддержка' }));
+    } else {
+      c.appendChild(el('p', { class: 'sub', text: 'Подписка ещё не оформлена. Попробуйте бесплатно, выберите тариф или активируйте промокод.' }));
+    }
+    if (u.discount_pct > 0) c.appendChild(el('div', { class: 'banner', text: '🎁 У вас скидка −' + u.discount_pct + '% — она применится к следующей оплате.' }));
+    return c;
+  }
+
+  function cardTrial(d) {
+    if (!d.user.trial_available) return null;
+    var msg = el('p', { class: 'msg' });
+    var btn = el('button', { class: 'btn primary', type: 'button', text: 'Попробовать бесплатно' });
+    btn.addEventListener('click', function () {
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Создаём доступ…';
+      api('/trial', {}).then(function (r) {
+        if (r.ok) { toast(r.message); load(); } else { btn.disabled = false; msg.className = 'msg bad'; msg.textContent = r.error || 'Ошибка'; }
+      });
+    });
+    return el('section', { class: 'card' }, el('h2', { text: '🎁 Бесплатный тест' }),
+      el('p', { class: 'sub', style: 'margin:0 0 14px', text: d.trial.text + ' · ' + String(d.trial.gb).replace('.', ',') + ' ГБ — без карты и обязательств.' }), btn, msg);
+  }
+
+  function cardConnect(d) {
+    if (!d.links) return null;
+    var c = el('section', { class: 'card' }, el('h2', { text: 'Подключение' }),
+      el('p', { class: 'sub', style: 'margin:0', text: 'Установите Happ, нажмите «Открыть в Happ» — подписка добавится сама. Перед этим выключите другие VPN.' }));
+    c.appendChild(el('div', { class: 'row', style: 'margin-top:14px' },
+      el('a', { class: 'btn primary', href: d.links.open, text: '🚀 Открыть в Happ' }),
+      el('button', { class: 'btn', type: 'button', text: 'Скопировать ссылку', onclick: function () { copy(d.links.sub); } })));
+    c.appendChild(el('code', { class: 'link', text: d.links.sub }));
+    c.appendChild(el('div', { class: 'row', style: 'margin-top:12px' },
+      el('a', { class: 'btn sm', href: 'https://apps.apple.com/app/happ-proxy-utility/id6504287215', target: '_blank', rel: 'noopener noreferrer', text: 'iOS' }),
+      el('a', { class: 'btn sm', href: 'https://play.google.com/store/apps/developer?id=HappDev', target: '_blank', rel: 'noopener noreferrer', text: 'Android' }),
+      el('a', { class: 'btn sm', href: 'https://github.com/Happ-proxy/happ-desktop', target: '_blank', rel: 'noopener noreferrer', text: 'Windows / macOS' })));
+    c.appendChild(el('p', { class: 'muted', style: 'margin-top:12px', text: '💡 На мобильном интернете берите узлы с пометкой «Мобильная связь», на Wi-Fi — обычные серверы.' }));
+    return c;
+  }
+
+  function cardDevices(d) {
+    if (d.user.status !== 'active') return null;
+    var c = el('section', { class: 'card' }, el('h2', { text: 'Устройства (' + d.devices.length + ' из ' + d.user.device_limit + ')' }));
+    var msg = el('p', { class: 'msg' });
+    if (!d.devices.length) c.appendChild(el('p', { class: 'muted', text: 'Пока ни одно устройство не подключено. Оно появится здесь после первого подключения в Happ.' }));
+    var list = el('div', { class: 'list' });
+    d.devices.forEach(function (x, i) {
+      var name = (x.model || 'Устройство ' + (i + 1)) + (x.os ? ' · ' + x.os : '');
+      var right;
+      if (S.unbind === x.h) {
+        right = el('div', { class: 'row' },
+          el('button', { class: 'btn sm danger', type: 'button', text: 'Да, отвязать', onclick: function () {
+            api('/device/unbind', { h: x.h }).then(function (r) { S.unbind = null; if (r.ok) { toast(r.message); } else { toast(r.error || 'Ошибка'); } load(); });
+          } }),
+          el('button', { class: 'btn sm', type: 'button', text: 'Нет', onclick: function () { S.unbind = null; render(); } }));
+      } else right = el('button', { class: 'btn sm', type: 'button', text: 'Отвязать', onclick: function () { S.unbind = x.h; render(); } });
+      list.appendChild(el('div', { class: 'item' }, el('div', null, name, el('small', { text: 'Слот освободится сразу, лимит не уменьшится' })), right));
+    });
+    c.appendChild(list); c.appendChild(msg);
+    return c;
+  }
+
+  function cardPlans(d) {
+    var c = el('section', { class: 'card' }, el('h2', { text: d.user.status === 'active' ? 'Продлить подписку' : 'Тарифы' }));
+    var P = d.plans, disc = d.user.discount_pct;
+    c.appendChild(el('p', { class: 'muted', style: 'margin:-4px 0 12px', text: '🌍 ' + P.location + ' · ⚡ ' + P.traffic + ' · при продлении дни суммируются' }));
+    var tabs = el('div', { class: 'tabs', role: 'tablist' });
+    P.packs.forEach(function (pk, i) {
+      tabs.appendChild(el('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': i === S.tab ? 'true' : 'false',
+        text: pk.devices + (pk.devices === 1 ? ' устройство' : ' устройства'), onclick: function () { S.tab = i; render(); } }));
+    });
+    c.appendChild(tabs);
+    var pk = P.packs[S.tab] || P.packs[0], opts = el('div', { class: 'opts' });
+    pk.options.forEach(function (o) {
+      opts.appendChild(el('button', { class: 'opt', type: 'button', onclick: function () { choose(o.key, pk.devices + ' устр. · ' + o.months + ' мес.', o.final, o.days); } },
+        el('b', null, disc ? el('s', { text: o.price + ' ₽' }) : null, o.final + ' ₽'), el('span', { text: o.months + ' мес. · ' + o.days + ' дн.' })));
+    });
+    c.appendChild(opts);
+    if (d.user.status === 'active') {
+      c.appendChild(el('div', { class: 'extra' }, el('button', { class: 'btn block', type: 'button', onclick: function () { choose('x', 'Доп. устройство (+1 слот)', P.extra.final, P.extra.days); } },
+        '➕ Добавить +1 устройство · ', disc ? el('s', { text: P.extra.price + ' ₽', style: 'color:var(--muted);margin-right:6px' }) : null, P.extra.final + ' ₽ / ' + P.extra.days + ' дн.')));
+    }
+    var box = el('div', { id: 'paybox' });
+    if (S.pending) box.appendChild(payPanel());
+    c.appendChild(box);
+    if (!d.info.pay_enabled) c.appendChild(el('p', { class: 'msg bad', text: 'Автооплата временно недоступна — можно активировать промокод.' }));
+    if (d.info.shop) c.appendChild(el('a', { class: 'btn sm', style: 'margin-top:12px', href: d.info.shop, target: '_blank', rel: 'noopener noreferrer', text: '🛒 Купить код' }));
+    return c;
+  }
+
+  function choose(key, title, price, days) {
+    S.pending = { stage: 'method', key: key, title: title, price: price, days: days };
+    render(); var b = document.getElementById('paybox'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function payPanel() {
+    var p = S.pending, box = el('div', { class: 'pay' });
+    box.appendChild(el('div', null, el('b', { text: p.title }), el('div', { class: 'muted', text: p.days + ' дн. · к оплате ' + p.price + ' ₽' })));
+    if (p.stage === 'method' || p.stage === 'creating') {
+      var busy = p.stage === 'creating';
+      box.appendChild(el('div', { class: 'row' },
+        el('button', { class: 'btn primary', type: 'button', disabled: busy, text: '🏦 СБП', onclick: function () { createPay('sbp'); } }),
+        el('button', { class: 'btn', type: 'button', disabled: busy, text: '₿ Криптой', onclick: function () { createPay('crypto'); } }),
+        el('button', { class: 'btn sm', type: 'button', disabled: busy, text: 'Отмена', onclick: function () { S.pending = null; render(); } })));
+      if (p.error) box.appendChild(el('p', { class: 'msg bad', text: p.error }));
+    } else if (p.stage === 'waiting') {
+      box.appendChild(el('div', { class: 'row' },
+        el('a', { class: 'btn primary', href: p.url, target: '_blank', rel: 'noopener noreferrer', text: '💳 Перейти к оплате' }),
+        el('button', { class: 'btn', type: 'button', text: 'Проверить оплату', onclick: function () { checkPay(true); } }),
+        el('button', { class: 'btn sm', type: 'button', text: 'Закрыть', onclick: function () { clearInterval(S.payTimer); S.pending = null; render(); } })));
+      box.appendChild(el('p', { class: 'muted' }, el('span', { class: 'spin' }), ' Ждём оплату. Подписка активируется автоматически, страница обновится сама.'));
+      if (p.note) box.appendChild(el('p', { class: 'msg bad', text: p.note }));
+    }
+    return box;
+  }
+
+  function createPay(method) {
+    var p = S.pending; p.stage = 'creating'; p.error = ''; render();
+    // окно открываем сразу по клику (иначе мобильные браузеры блокируют pop-up), адрес подставим после ответа
+    var win = null; try { win = window.open('', '_blank'); } catch (e) {}
+    api('/pay', { key: p.key, method: method }).then(function (r) {
+      if (!r.ok) { if (win) win.close(); p.stage = 'method'; p.error = r.error || 'Не удалось создать счёт'; render(); return; }
+      p.stage = 'waiting'; p.url = r.pay_url; p.order = r.order_id; p.price = r.amount;
+      if (win) { win.location = r.pay_url; } else { toast('Нажмите «Перейти к оплате»'); }
+      render();
+      clearInterval(S.payTimer);
+      var t0 = Date.now();
+      S.payTimer = setInterval(function () { if (Date.now() - t0 > 20 * 60000) clearInterval(S.payTimer); else checkPay(false); }, 6000);
+    });
+  }
+
+  function checkPay(manual) {
+    var p = S.pending; if (!p || !p.order) return;
+    api('/pay/check', { order_id: p.order }).then(function (r) {
+      if (!S.pending) return;
+      if (r.ok && r.status === 'paid') { clearInterval(S.payTimer); S.pending = null; toast('✅ Оплата прошла, подписка активна'); load(); }
+      else if (r.ok && (r.status === 'expired' || r.status === 'canceled' || r.status === 'failed')) {
+        clearInterval(S.payTimer); p.stage = 'method'; p.error = 'Счёт закрыт или отменён. Выберите способ оплаты ещё раз.'; render();
+      } else if (r.ok && r.status === 'delayed') { p.note = 'Оплата получена, выдача задерживается — обновим через минуту.'; render(); }
+      else if (manual) { p.note = r.ok ? 'Оплата пока не поступила. Если уже оплатили — подождите минуту.' : (r.error || 'Не удалось проверить'); render(); }
+    });
+  }
+
+  function cardPromo(d) {
+    if (d.user.status === 'banned') return null;
+    var inp = el('input', { type: 'text', placeholder: 'Введите промокод', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '64', 'aria-label': 'Промокод' });
+    var msg = el('p', { class: 'msg' }), btn = el('button', { class: 'btn primary', type: 'button', text: 'Активировать' });
+    function go() {
+      if (!inp.value.trim()) { msg.className = 'msg bad'; msg.textContent = 'Введите промокод.'; return; }
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Проверяем…';
+      api('/promo', { code: inp.value }).then(function (r) {
+        btn.disabled = false;
+        if (r.ok) { toast(r.message); load(); } else { msg.className = 'msg bad'; msg.textContent = r.error || 'Ошибка'; }
+      });
+    }
+    btn.addEventListener('click', go); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    return el('section', { class: 'card' }, el('h2', { text: '🎟 Промокод' }), el('div', { class: 'field' }, inp, btn), msg);
+  }
+
+  function cardPayments(d) {
+    if (!d.payments.length) return null;
+    var st = { paid: ['Оплачен', 'color:#86efac'], pending: ['Ожидает', 'color:#fcd34d'], failed: ['Не прошёл', 'color:#fca5a5'] };
+    var tb = el('table');
+    d.payments.forEach(function (p) {
+      var s = st[p.status] || [p.status, ''];
+      tb.appendChild(el('tr', null,
+        el('td', null, planName(p.plan), el('div', { class: 'muted', text: fmtDate(p.paid_at || p.created_at) })),
+        el('td', null, p.amount + ' ₽', el('div', { style: 'font-size:12.5px;' + s[1], text: s[0] }))));
+    });
+    return el('section', { class: 'card' }, el('h2', { text: 'История платежей' }), el('div', { class: 'scroll' }, tb));
+  }
+
+  function cardHelp(d) {
+    var links = [['🆘 Поддержка', d.info.support], d.info.channel ? ['📢 Канал', d.info.channel] : null].filter(Boolean);
+    return el('section', { class: 'card' }, el('h2', { text: 'Нужна помощь?' }), el('div', { class: 'row' },
+      links.map(function (l) { return el('a', { class: 'btn sm', href: l[1], target: '_blank', rel: 'noopener noreferrer', text: l[0] }); })));
+  }
+
+  function render() {
+    var d = S.data; if (!d) return;
+    app.textContent = ''; logoutBtn.hidden = false;
+    [cardStatus(d), cardTrial(d), cardConnect(d), cardDevices(d), cardPlans(d), cardPromo(d), cardPayments(d), cardHelp(d)]
+      .forEach(function (c) { if (c) app.appendChild(c); });
+    var f = document.getElementById('foot'); f.textContent = '';
+    f.appendChild(el('a', { href: d.info.terms, target: '_blank', rel: 'noopener noreferrer', text: 'Оферта' }));
+    f.appendChild(el('a', { href: d.info.privacy, target: '_blank', rel: 'noopener noreferrer', text: 'Конфиденциальность' }));
+  }
+
+  function load() {
+    return api('/me').then(function (r) {
+      if (r.status_code === 401) { S.data = null; renderLogin(); return; }
+      if (!r.ok) {
+        app.textContent = '';
+        app.appendChild(el('div', { class: 'card hero' }, el('h2', { text: 'Не удалось загрузить кабинет' }), el('p', { class: 'sub', text: r.error || 'Попробуйте обновить страницу.' }),
+          el('button', { class: 'btn', type: 'button', text: 'Повторить', onclick: load })));
+        return;
+      }
+      S.data = r; S.loadedAt = Math.floor(Date.now() / 1000);
+      if (S.tab >= r.plans.packs.length) S.tab = 0;
+      render();
+    });
+  }
+
+  logoutBtn.addEventListener('click', function () {
+    api('/logout', null).then(function () { S.data = null; S.pending = null; clearInterval(S.tick); document.getElementById('foot').textContent = ''; renderLogin(); });
+  });
+
+  if (location.protocol === 'file:') {      // страница открыта с диска — связи с ботом и сервером нет
+    app.textContent = '';
+    app.appendChild(el('div', { class: 'card hero' }, el('h1', { text: 'Кабинет работает только на сайте' }),
+      el('p', { class: 'sub', text: 'Сейчас страница открыта как файл с компьютера, а ей нужна связь с ботом и сервером. Залейте обновление на хостинг и откройте hutzvpn.bothost.tech/cabinet.' })));
+    return;
+  }
+  load();
+})();
+</script>
+</body>
+</html>
