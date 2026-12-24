@@ -191,7 +191,7 @@ async def me(request: Request):
         devices=[{"h": d["h"], "model": d["model"], "os": d["os"]} for d in c.device_list(u)],
         links=({"sub": c.sub_url(u), "open": f"{c.PUBLIC_URL}/open/{u['token']}"} if u["status"] == "active" else None),
         plans=_plans_payload(disc),
-        trial={"text": c.trial_period_text(), "gb": c.TRIAL_GB},
+        trial={"text": c.trial_period_text(), "gb": c.TRIAL_GB, "traffic": c.trial_traffic_text()},
         payments=[{"order_id": p["order_id"], "plan": p["plan_key"], "amount": p["amount"], "method": p["method"],
                    "status": p["status"], "created_at": p["created_at"], "paid_at": p["paid_at"]} for p in pays],
         info={"brand": c.BRAND, "support": c.SUPPORT_URL, "channel": c.CHANNEL_URL,

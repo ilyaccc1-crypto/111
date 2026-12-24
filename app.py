@@ -370,7 +370,9 @@ async def sub(token: str, request: Request):
         logging.exception("sub failed")
         c.alert("sub", f"/sub не смог получить подписку для tg {tg_id}: {e!r}")
         return PlainTextResponse("Панель недоступна, повторите позже.", status_code=502)
-    is_unlimited = (u["plan"] == "paid")
+    is_unlimited = (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB
+                    or (u["plan"] == "paid" and (c.PAID_GB <= 0 or c.PAID_GB >= 10000))
+                    or (u["plan"] == "trial" and (c.TRIAL_GB <= 0 or c.TRIAL_GB >= 10000)))
     if "subscription-userinfo" not in hdrs:
         try: used = await c.usage(u["key_id"])
         except Exception: used = 0

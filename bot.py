@@ -96,7 +96,7 @@ def ch_footer() -> str:
 
 def welcome(u=None) -> str:
     if u is not None and c.trial_available(u):
-        start = (f"🎁 Бесплатный тест: <b>{c.trial_period_text()} · {c.TRIAL_GB:g} ГБ</b>\n"
+        start = (f"🎁 Бесплатный тест: <b>{c.trial_period_text()} · {c.trial_traffic_text()}</b>\n"
                  "Нажмите «Попробовать бесплатно», чтобы получить ссылку на подписку.\n")
     else:
         start = "Нажмите «Подключить», чтобы начать.\n"
@@ -213,7 +213,7 @@ def connect_view(u) -> tuple[str, Kb]:
     if u["status"] != "active":
         title = "⚪️ <b>Срок подписки истёк</b>" if u["status"] == "expired" else "🔒 <b>Подписка не активна</b>"
         can_trial = c.trial_available(u)
-        hint = (f"Можно бесплатно попробовать сервис: <b>{c.trial_period_text()} · {c.TRIAL_GB:g} ГБ</b>. "
+        hint = (f"Можно бесплатно попробовать сервис: <b>{c.trial_period_text()} · {c.trial_traffic_text()}</b>. "
                 "Или оформите подписку в разделе «Тарифы» / активируйте промокод."
                 if can_trial else
                 "Чтобы подключиться к VPN, сначала оформите подписку в разделе «Тарифы» или активируйте промокод.")
@@ -268,7 +268,7 @@ async def trial(q: CallbackQuery, state: FSMContext):
         text, kb = connect_view(u)
         head = (f"🎁 <b>Пробный период активирован!</b>\n"
                 f"⏳ Действует: <b>{c.trial_period_text()}</b> (до {date(u['expires_at'])})\n"
-                f"⚡ Трафик: <b>{c.TRIAL_GB:g} ГБ</b>\n\n")
+                f"⚡ Трафик: <b>{c.trial_traffic_text()}</b>\n\n")
         await show(q, head + text, kb)       # сообщение заменено — кнопки «Попробовать бесплатно» в меню больше нет
     elif st == "used":
         await show(q, "ℹ️ Пробный период уже был использован на этом аккаунте.\n\n"
@@ -309,7 +309,7 @@ async def status_view(u) -> tuple[str, Kb]:
     except Exception: used = 0
     plan = "тест" if u["plan"] == "trial" else "оплачено"
     disc_line = f"\n🎁 Скидка на след. оплату: <b>-{u['discount_pct']}%</b>" if (u["discount_pct"] or 0) > 0 else ""
-    is_unlim = u["plan"] == "paid" and (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB)
+    is_unlim = (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB)
     traffic_block = (f"⚡ Трафик: <b>∞ (безлимит)</b> · использовано {fmt(used)}"
                      if is_unlim else f"{bar(used, u['limit_bytes'])}\n{fmt(used)} / {fmt(u['limit_bytes'])}")
     text = (f"🟢 <b>Подписка активна</b> · {plan}\n\n"
@@ -867,7 +867,7 @@ async def card_view(tg_id: int) -> tuple[str, Kb]:
         try: used = fmt(await c.usage(u["key_id"]))
         except Exception: pass
     left = dur(u["expires_at"] - c.now()) if u["status"] == "active" else "—"
-    lim_str = ("∞ (безлимит)" if (u["plan"] == "paid" and (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB))
+    lim_str = ("∞ (безлимит)" if (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB)
                else fmt(u["limit_bytes"]))
     text = (f"👤 <b>{html.escape(label(u).split(' · ')[0])}</b> · <code>{tg_id}</code>\n"
             f"Статус: {u['status']} / {u['plan']}\nТрафик: {used} / {lim_str}\n"
@@ -884,7 +884,8 @@ async def card_view(tg_id: int) -> tuple[str, Kb]:
     else:
         rows = [[Btn(text="+1 ч", callback_data=f"adm:ext:{tg_id}:1"),
                  Btn(text="-1 ч", callback_data=f"adm:ext:{tg_id}:-1"),
-                 Btn(text="+24 ч", callback_data=f"adm:ext:{tg_id}:24")],
+                 Btn(text="+1 дн", callback_data=f"adm:ext:{tg_id}:24"),
+                 Btn(text="-1 дн", callback_data=f"adm:ext:{tg_id}:-24")],
                 [Btn(text="+7 дн", callback_data=f"adm:ext:{tg_id}:168"),
                  Btn(text="+30 дн", callback_data=f"adm:ext:{tg_id}:720")],
                 [Btn(text="➕ 1 устройство", callback_data=f"adm:dev:{tg_id}"),
@@ -1506,7 +1507,8 @@ async def adm(q: CallbackQuery, state: FSMContext):
     if u and act == "ext":
         hours = int(p[3])
         r = await c.shift_time(tg, hours)
-        note = {"ok": f"{hours:+d} ч", "expired": "Срок вышел: клиент удалён, статус expired",
+        lbl = f"{hours // 24:+d} дн" if (hours % 24 == 0 and abs(hours) >= 24) else f"{hours:+d} ч"
+        note = {"ok": lbl, "expired": "Срок вышел: клиент удалён, статус expired",
                 "noop": "Нет активной подписки"}[r]
     elif u and act == "rev":
         note = "Подписка обнулена, устройства очищены" if await c.revoke(tg) else "Недоступно для этого статуса"

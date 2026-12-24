@@ -21,13 +21,19 @@ BACKUP_CHAT_ID = int(_bc) if re.fullmatch(r"-?\d+", _bc) else (min(_ENV_ADMINS) 
 BACKUP_HOURS = float(os.getenv("BACKUP_HOURS", "6"))
 TRIAL_HOURS = int(os.getenv("TRIAL_HOURS", "24"))
 GB = 1024 ** 3
-TRIAL_GB = float(os.getenv("TRIAL_GB", "15"))
+TRIAL_GB = float(os.getenv("TRIAL_GB", "10000"))  # 10000 ГБ = безлимит на пробном
 TRIAL_BYTES = int(TRIAL_GB * GB)
 
 def trial_period_text() -> str:
     """Длительность пробного периода для текстов: «24 ч» или «3 дн.» (из TRIAL_HOURS)."""
     h = TRIAL_HOURS
     return f"{h // 24} дн." if h >= 48 and h % 24 == 0 else f"{h} ч"
+
+def trial_traffic_text() -> str:
+    """Описание трафика на пробном периоде."""
+    if TRIAL_GB <= 0 or TRIAL_GB >= 10000:
+        return "безлимитный трафик"
+    return f"{TRIAL_GB:g} ГБ"
 DEFAULT_DEVICES = max(1, int(os.getenv("DEFAULT_DEVICES", "1")))
 
 BRAND = os.getenv("BRAND", "HUTZ Vpn")
@@ -519,8 +525,11 @@ def _upsert_from_h1_client(tg_id: int, cl: dict) -> str:
     t = now()
     disabled = cl.get("enabled") is False or cl.get("active") is False or cl.get("status") in ("disabled", "expired", "banned")
     status = "active" if (exp > t and not disabled) else "expired"
-    # gb == 0 в H1Cloud означает безлимит (платная подписка), а не триал
-    is_trial_client = (0 < gb <= TRIAL_GB + 0.1) and ((exp - t) <= TRIAL_HOURS * 3600 + 3600)
+    has_paid_pay = bool(db.execute(
+        "SELECT 1 FROM payments WHERE tg_id=? AND status='paid' AND plan_key NOT IN ('test1','x') LIMIT 1", (tg_id,)
+    ).fetchone())
+    # gb == 0 в H1Cloud означает безлимит; триалом считаем только без оплат и с остатком <= TRIAL_HOURS + 1 ч
+    is_trial_client = (not has_paid_pay) and (gb > 0) and (gb <= TRIAL_GB + 0.1) and ((exp - t) <= TRIAL_HOURS * 3600 + 3600)
     plan = "trial" if is_trial_client else "paid"
     limit_bytes = int(gb * GB) if gb > 0 else int(PAID_GB * GB)
     raw_url = cl.get("sub_url") or cl.get("subscription_url") or ""
@@ -1220,7 +1229,7 @@ async def notify_traffic() -> list[tuple[int, int, int]]:
     unlim_bytes = 10000 * GB
     rows = db.execute("SELECT tg_id,key_id,limit_bytes FROM users "
                       "WHERE status='active' AND notified_traffic=0 AND limit_bytes>0 "
-                      "AND NOT (plan='paid' AND limit_bytes>=?)", (unlim_bytes,)).fetchall()
+                      "AND limit_bytes<?", (unlim_bytes,)).fetchall()
     for r in rows:
         try: used = await usage(r["key_id"])
         except Exception: continue
