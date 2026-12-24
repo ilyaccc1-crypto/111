@@ -195,8 +195,9 @@ async def me(request: Request):
         payments=[{"order_id": p["order_id"], "plan": p["plan_key"], "amount": p["amount"], "method": p["method"],
                    "status": p["status"], "created_at": p["created_at"], "paid_at": p["paid_at"]} for p in pays],
         info={"brand": c.BRAND, "support": c.SUPPORT_URL, "channel": c.CHANNEL_URL,
-              "privacy": c.PRIVACY_URL, "terms": c.TERMS_URL, "shop": c.SHOP_URL,
-              "pay_enabled": rp.ENABLED})
+              "privacy": "https://telegra.ph/Politika-konfidencialnosti-12-07-89",
+              "terms": "https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64",
+              "shop": c.SHOP_URL, "pay_enabled": rp.ENABLED})
 
 # ---------- действия ----------
 async def _guard(request: Request, bucket: str, limit: int, window: int):

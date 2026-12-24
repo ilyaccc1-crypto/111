@@ -20,12 +20,33 @@ MSG = {
     "hwid_used": (403, "Пробный период для этого устройства уже использован."),
 }
 
+def status_sub(lines: list[str], title_suffix: str = "", announce: str = "") -> Response:
+    """Отдаёт 200 и список заглушек вместо серверов, чтобы Happ показал статус прямо в списке локаций."""
+    uris = [
+        f"vless://00000000-0000-0000-0000-000000000000@127.0.0.1:443?encryption=none&type=tcp#{quote(line, safe='')}"
+        for line in lines
+    ]
+    body = "\n".join(uris).encode("utf-8")
+    raw_title = f"{c.BRAND} ({title_suffix})" if title_suffix else c.BRAND
+    title = "base64:" + base64.b64encode(raw_title.encode("utf-8")).decode()
+    ann = (announce or "ТГ: @hutzvpn_bot").strip()
+    headers = {
+        "profile-title": title,
+        "support-url": c.SUPPORT_URL,
+        "profile-update-interval": "1",
+        "announce": "base64:" + base64.b64encode(ann.encode("utf-8")).decode(),
+        "announce-url": "https://t.me/hutzvpn_bot",
+        "content-type": "text/plain; charset=utf-8",
+    }
+    return Response(body, status_code=200, headers=headers)
+
 def empty_sub() -> Response:
-    """Подписка истекла / обнулена: 200 + пустое тело, чтобы Happ очистил список серверов (а не оставил кэш)."""
-    title = "base64:" + base64.b64encode(f"{c.BRAND} (Нет подписки)".encode()).decode()  # кириллица не лезет в HTTP-заголовок
-    return Response(b"", status_code=200, headers={
-        "profile-title": title, "support-url": c.SUPPORT_URL, "profile-update-interval": "1",
-        "content-type": "text/plain; charset=utf-8"})
+    """Подписка истекла / обнулена: показываем в Happ заглушки вместо серверов."""
+    return status_sub(
+        ["⛔ Подписка закончилась", "💳 Продлите в боте @hutzvpn_bot"],
+        title_suffix="Нет подписки",
+        announce="Подписка закончилась — продлите в @hutzvpn_bot",
+    )
 
 async def step(name: str, fn):
     """Шаг фонового цикла изолирован: сбой одного не блокирует остальные."""
@@ -144,6 +165,9 @@ def _clean_remark(name: str, proto: str = "") -> str:
     s = name.strip()
     if not s:
         return s
+
+    # Переименовываем «Нидерланды #1 вход МСК» / «Финляндия #1 вход МСК» -> «Нидерланды #2» / «Финляндия #2»
+    s = re.sub(r"([А-Яа-яЁёA-Za-z]+)\s*[#№]\s*1\s+(?:вход\s+)?МСК\b", r"\1 #2", s, flags=re.I)
 
     p_low = (proto or "").lower()
     is_grpc = ("grpc" in p_low) or bool(re.search(r"\bgrpc\b", s, flags=re.I))
@@ -295,11 +319,31 @@ async def sub(token: str, request: Request):
     if not hwid:
         logging.info("sub %s…: нет x-hwid", token[:6])
         return PlainTextResponse("Откройте ссылку в приложении Happ.", status_code=400)
+    u = None
     try:
         status, u = await c.resolve_sub(token, hwid, request.headers.get("x-device-model", ""),
                                         request.headers.get("x-device-os", ""))
         logging.info("sub %s… hwid=%s… -> %s", token[:6], hwid[:8], status)
-        if status == "expired": return empty_sub()
+        if status == "expired":
+            return empty_sub()
+        if status == "device_limit":
+            return status_sub(
+                ["⚠️ Превышен лимит устройств", "📱 Отвяжите лишнее или докупите слот в @hutzvpn_bot"],
+                title_suffix="Лимит устройств",
+                announce="Превышен лимит устройств — управление в @hutzvpn_bot",
+            )
+        if status == "hwid_used":
+            return status_sub(
+                ["⚠️ Пробный период уже использован", "💳 Оформите подписку в @hutzvpn_bot"],
+                title_suffix="Тест использован",
+                announce="Пробный период уже использован — тарифы в @hutzvpn_bot",
+            )
+        if status == "banned":
+            return status_sub(
+                ["⛔ Доступ заблокирован", "🆘 Поддержка: @hutzvpnbot"],
+                title_suffix="Заблокирован",
+                announce="Доступ заблокирован — обратитесь в поддержку",
+            )
         if status != "ok":
             code, text = MSG[status]
             return PlainTextResponse(text, status_code=code)
@@ -309,22 +353,40 @@ async def sub(token: str, request: Request):
         if not res: return empty_sub()
         body, hdrs, u = res
         body = _clean_sub_body(body)
-    except Exception as e:
-        logging.exception("sub failed")
-        c.alert("sub", f"🔴 /sub не смог получить подписку с панели: {e!r}")
+    except c.H1Error as e:
+        tg_id = u["tg_id"] if u else "?"
+        if e.status == 403:
+            c.alert(f"sub403:{tg_id}", f"/sub 403 для tg {tg_id}: {e}")
+            return status_sub(
+                ["⚠️ Лимит трафика исчерпан", "💳 Продлите подписку в @hutzvpn_bot"],
+                title_suffix="Лимит трафика",
+                announce="Трафик закончился — продлите в @hutzvpn_bot",
+            )
+        logging.exception("sub failed (H1Error)")
+        c.alert("sub", f"/sub ошибка панели для tg {tg_id}: {e!r}")
         return PlainTextResponse("Панель недоступна, повторите позже.", status_code=502)
+    except Exception as e:
+        tg_id = u["tg_id"] if u else "?"
+        logging.exception("sub failed")
+        c.alert("sub", f"/sub не смог получить подписку для tg {tg_id}: {e!r}")
+        return PlainTextResponse("Панель недоступна, повторите позже.", status_code=502)
+    is_unlimited = (u["plan"] == "paid")
     if "subscription-userinfo" not in hdrs:
         try: used = await c.usage(u["key_id"])
         except Exception: used = 0
-        hdrs["subscription-userinfo"] = (f"upload=0; download={used}; total={u['limit_bytes']}; "
+        total_val = 0 if is_unlimited else u["limit_bytes"]
+        hdrs["subscription-userinfo"] = (f"upload=0; download={used}; total={total_val}; "
                                          f"expire={u['expires_at']}")
+    elif is_unlimited:
+        # total=0 в Happ отображается как безлимит (∞) вместо 1000GB / 10000GB
+        hdrs["subscription-userinfo"] = re.sub(r"total=\d+", "total=0", hdrs["subscription-userinfo"])
     hdrs["profile-title"] = os.getenv("HAPP_TITLE", c.BRAND).strip()[:25]
     hdrs["support-url"] = c.SUPPORT_URL           # иконка поддержки внутри Happ
     hdrs["profile-update-interval"] = "1"         # автообновление раз в час
-    ann = os.getenv("HAPP_ANNOUNCE", "💡 Мобильный интернет → «Мобильная связь» · Wi-Fi → «Wi-Fi»").strip()
+    ann = os.getenv("HAPP_ANNOUNCE", "ТГ: @hutzvpn_bot").strip()
     if ann:
         hdrs["announce"] = "base64:" + base64.b64encode(ann.encode("utf-8")).decode()
-        hdrs["announce-url"] = c.SUPPORT_URL
+        hdrs["announce-url"] = "https://t.me/hutzvpn_bot"
     hdrs.setdefault("content-type", "text/plain; charset=utf-8")
     return Response(body, headers=hdrs)
 

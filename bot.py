@@ -1,5 +1,5 @@
 """Telegram-бот: меню для пользователей (подключение, тарифы, промокоды) + админка по /admin."""
-import asyncio, html, io, logging, time, traceback, uuid
+import asyncio, html, io, logging, re, time, traceback, uuid
 from urllib.parse import quote
 import qrcode
 from aiogram import Bot, Dispatcher, F, Router
@@ -309,8 +309,11 @@ async def status_view(u) -> tuple[str, Kb]:
     except Exception: used = 0
     plan = "тест" if u["plan"] == "trial" else "оплачено"
     disc_line = f"\n🎁 Скидка на след. оплату: <b>-{u['discount_pct']}%</b>" if (u["discount_pct"] or 0) > 0 else ""
+    is_unlim = u["plan"] == "paid" and (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB)
+    traffic_block = (f"⚡ Трафик: <b>∞ (безлимит)</b> · использовано {fmt(used)}"
+                     if is_unlim else f"{bar(used, u['limit_bytes'])}\n{fmt(used)} / {fmt(u['limit_bytes'])}")
     text = (f"🟢 <b>Подписка активна</b> · {plan}\n\n"
-            f"{bar(used, u['limit_bytes'])}\n{fmt(used)} / {fmt(u['limit_bytes'])}\n\n"
+            f"{traffic_block}\n\n"
             f"⏳ Осталось: <b>{dur(u['expires_at'] - c.now())}</b>\n"
             f"📱 Устройства: <b>{len(c.devices_of(u))}/{u['device_limit']}</b>{disc_line}\n\n"
             "💡 <i>На мобильном интернете берите узлы с пометкой «Мобильная связь», на Wi-Fi — обычные серверы; если конкретный узел тупит, просто переключитесь на соседний.</i>\n"
@@ -755,13 +758,19 @@ async def send_notice(tg_id: int, text: str):
     try: await bot.send_message(tg_id, text + ch_footer(), reply_markup=kb_renew())
     except Exception: logging.info("не удалось отправить уведомление %s", tg_id)
 
-async def notify_admins(text: str):
-    """Сообщение всем админам (сбои панели, ошибки). Сам никогда не падает."""
-    for aid in c.ADMINS:
-        try: await bot.send_message(aid, text[:3900])
-        except Exception: logging.warning("не удалось уведомить админа %s", aid)
+async def notify_admins(text: str, level: str | None = None, source: str = "bot"):
+    """Пишет события, оплаты и ошибки в БД (вкладка «Логи» в /admin), без спама в Telegram-чат."""
+    clean = re.sub(r"<[^>]+>", "", str(text)).strip()
+    if not level:
+        low = clean.lower()
+        if "оплата" in low or "💰" in clean:
+            level = "pay"
+        elif any(x in low for x in ("ошибка", "не удалось", "остановилась", "недоступна", "сумма", "🔴", "❗", "⚠️")):
+            level = "error"
+        else:
+            level = "info"
+    c.add_admin_log(clean, level=level, source=source)
 
-c.alert_hook = notify_admins   # core.alert() шлёт сюда сообщения о недоступности панели
 
 async def send_db_backup(chat_id: int | None = None, reason: str = "Автобэкап") -> bool:
     target = chat_id or c.BACKUP_CHAT_ID
@@ -793,10 +802,56 @@ def list_view(page: int) -> tuple[str, Kb]:
     kb.append([Btn(text="🔍 Найти пользователя", callback_data="adm:find")])
     kb.append([Btn(text="📊 Реклама и партнёры", callback_data="adm:rf:0")])
     kb.append([Btn(text="🎟 Генератор промокодов", callback_data="adm:pg")])
-    kb.append([Btn(text="📣 Рассылка", callback_data="adm:bc"), Btn(text="🧪 Тест (1 ₽)", callback_data="adm:testpay")])
-    kb.append([Btn(text="🔄 Синхр. H1", callback_data="adm:sync"), Btn(text="💾 Бэкап БД", callback_data="adm:backup")])
+    _, err_n = c.get_admin_logs("error", limit=1, offset=0)
+    log_lbl = f"📋 Логи ({err_n} ош.)" if err_n else "📋 Логи"
+    kb.append([Btn(text="📣 Рассылка", callback_data="adm:bc"), Btn(text=log_lbl, callback_data="adm:log:all:0")])
+    kb.append([Btn(text="🧪 Тест (1 ₽)", callback_data="adm:testpay"), Btn(text="🔄 Синхр. H1", callback_data="adm:sync")])
+    kb.append([Btn(text="💾 Бэкап БД", callback_data="adm:backup")])
     active = sum(r["status"] == "active" for r in rows)
     return f"👥 <b>Пользователи</b>: {len(rows)}, активных: {active}", Kb(inline_keyboard=kb)
+
+def logs_view(flt: str = "all", page: int = 0) -> tuple[str, Kb]:
+    flt = flt if flt in ("all", "error", "pay") else "all"
+    per = 6
+    rows, total = c.get_admin_logs(flt, limit=per, offset=max(0, page) * per)
+    pages = max(1, -(-total // per))
+    page = min(max(page, 0), pages - 1)
+    if page * per >= total and total > 0:
+        rows, total = c.get_admin_logs(flt, limit=per, offset=page * per)
+
+    title_map = {"all": "Все события", "error": "Ошибки", "pay": "Оплаты"}
+    icon_map = {"error": "🔴", "pay": "💰", "info": "ℹ️"}
+    header = f"📋 <b>Логи · {title_map[flt]}</b> (всего: {total})\n\n"
+    if not rows:
+        body = "<i>Записей пока нет.</i>"
+    else:
+        lines = []
+        for r in rows:
+            ts = time.strftime("%d.%m %H:%M", time.localtime(r["created_at"]))
+            ic = icon_map.get(r["level"], "•")
+            txt = html.escape(r["text"].replace("\n", " "))
+            if len(txt) > 220:
+                txt = txt[:217] + "…"
+            lines.append(f"{ic} <code>{ts}</code> {txt}")
+        body = "\n\n".join(lines)
+
+    tabs = [
+        Btn(text=("• Все" if flt == "all" else "Все"), callback_data="adm:log:all:0"),
+        Btn(text=("• Ошибки" if flt == "error" else "Ошибки"), callback_data="adm:log:error:0"),
+        Btn(text=("• Оплаты" if flt == "pay" else "Оплаты"), callback_data="adm:log:pay:0"),
+    ]
+    kb = [tabs]
+    if pages > 1:
+        nav = ([Btn(text="◀️", callback_data=f"adm:log:{flt}:{page - 1}")] if page else []) + \
+              [Btn(text=f"{page + 1}/{pages}", callback_data="adm:noop")] + \
+              ([Btn(text="▶️", callback_data=f"adm:log:{flt}:{page + 1}")] if page < pages - 1 else [])
+        kb.append(nav)
+    kb.append([
+        Btn(text="🔄 Обновить", callback_data=f"adm:log:{flt}:{page}"),
+        Btn(text="🗑 Очистить", callback_data=f"adm:logclr:{flt}"),
+    ])
+    kb.append([Btn(text="◀️ К списку", callback_data="adm:l:0")])
+    return header + body, Kb(inline_keyboard=kb)
 
 def dev_name(d: dict) -> str:
     """Человекочитаемое имя устройства: «iPhone 15 (iOS)»; если Happ не прислал модель — «Устройство»."""
@@ -812,8 +867,10 @@ async def card_view(tg_id: int) -> tuple[str, Kb]:
         try: used = fmt(await c.usage(u["key_id"]))
         except Exception: pass
     left = dur(u["expires_at"] - c.now()) if u["status"] == "active" else "—"
+    lim_str = ("∞ (безлимит)" if (u["plan"] == "paid" and (not u["limit_bytes"] or u["limit_bytes"] >= 10000 * c.GB))
+               else fmt(u["limit_bytes"]))
     text = (f"👤 <b>{html.escape(label(u).split(' · ')[0])}</b> · <code>{tg_id}</code>\n"
-            f"Статус: {u['status']} / {u['plan']}\nТрафик: {used} / {fmt(u['limit_bytes'])}\n"
+            f"Статус: {u['status']} / {u['plan']}\nТрафик: {used} / {lim_str}\n"
             f"Осталось: {left}\nУстройства: {len(c.devices_of(u))}/{u['device_limit']}\n"
             f"Создан: {date(u['created_at'])}\n"
             f"Пробный период: {'использован' if u['trial_used'] else 'не использован'}"
@@ -1345,6 +1402,14 @@ async def adm(q: CallbackQuery, state: FSMContext):
         text, kb = active_promos_view(); await show(q, text, kb); return await safe_answer(q, f"Удалён: {code}")
     if act == "l":
         text, kb = list_view(int(p[2])); await show(q, text, kb); return await safe_answer(q)
+    if act == "log":
+        flt = p[2] if len(p) > 2 else "all"
+        pg = int(p[3]) if len(p) > 3 and p[3].isdigit() else 0
+        text, kb = logs_view(flt, pg); await show(q, text, kb); return await safe_answer(q)
+    if act == "logclr":
+        flt = p[2] if len(p) > 2 else "all"
+        n = c.clear_admin_logs(flt)
+        text, kb = logs_view(flt, 0); await show(q, text, kb); return await safe_answer(q, f"Очищено: {n}")
     if act == "rf":
         text, kb = ref_list_view(int(p[2])); await show(q, text, kb); return await safe_answer(q)
     if act == "rfv":

@@ -223,12 +223,16 @@
     if (u.status === 'active') {
       var left = u.expires_at - u.now - (Math.floor(Date.now() / 1000) - S.loadedAt);
       var timeEl = el('b', { text: fmtDur(left) });
+      var isUnlim = u.plan === 'paid' && (!u.limit_bytes || u.limit_bytes >= 10000 * 1073741824);
       var traffic = u.used_bytes == null ? '—' : fmtBytes(u.used_bytes) + ' / ' + fmtBytes(u.limit_bytes);
       c.appendChild(el('div', { class: 'stats' },
         el('div', { class: 'stat' }, el('span', { text: 'Осталось' }), timeEl),
         el('div', { class: 'stat' }, el('span', { text: 'Действует до' }), el('b', { text: fmtDate(u.expires_at), style: 'font-size:15px' })),
         el('div', { class: 'stat' }, el('span', { text: 'Устройства' }), el('b', { text: d.devices.length + ' / ' + u.device_limit }))));
-      if (u.used_bytes != null && u.limit_bytes) {
+      if (isUnlim) {
+        var usedTxt = u.used_bytes != null ? ' (использовано ' + fmtBytes(u.used_bytes) + ')' : '';
+        c.appendChild(el('p', { class: 'muted', style: 'margin-top:14px', text: 'Трафик: ∞ безлимит' + usedTxt }));
+      } else if (u.used_bytes != null && u.limit_bytes) {
         var pct = Math.min(100, u.used_bytes / u.limit_bytes * 100);
         c.appendChild(el('div', { class: 'bar' + (pct >= 100 ? ' full' : pct >= 80 ? ' hot' : '') }, el('i', { style: 'width:' + pct.toFixed(1) + '%' })));
         c.appendChild(el('p', { class: 'muted', style: 'margin-top:8px', text: 'Трафик: ' + traffic }));
